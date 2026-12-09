@@ -149,6 +149,15 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .external{display:inline-block;vertical-align:-2px}.hero-actions span{display:flex}.publication-row .external{width:12px;height:12px;vertical-align:-1px}.project-card img{filter:contrast(1.18) brightness(1.06)}
 
+.news{display:grid;grid-template-columns:17% 1fr;align-items:baseline;border-top:1px solid var(--line);padding:31px 0 32px}
+.news h2{font-size:clamp(28px,2.6vw,36px)}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{display:flex;align-items:baseline;gap:22px;color:var(--body);font-size:17px;line-height:1.6}
+.news time{font-size:15px;font-weight:500;color:#174ea6;background:#e8f0fe;border-radius:20px;padding:3px 14px}
+.news a{color:var(--blue)}
+.news li+li{margin-top:20px}
+@media(max-width:800px){.news{grid-template-columns:1fr;gap:16px;padding:27px 0}.news li{font-size:16px;gap:14px}}
+@media(max-width:580px){.news{grid-template-columns:auto 1fr;align-items:center;gap:10px 16px}.news ul,.news li:only-child{display:contents}.news li:only-child time{justify-self:start}.news li:only-child p,.news li:not(:only-child){grid-column:1/-1}.news time{font-size:14px;padding:2px 12px}.main-nav{font-size:clamp(12px,3.5vw,14px)}}
 </style>
 </head>
 <body>
@@ -156,6 +165,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
   <header class="site-header page-width">
     <a class="brand-lockup" href="#top" aria-label="Hongwei Hu, back to top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 11L19 19 29 7M19 19L13 30" fill="none" stroke="#84aff8" stroke-width="3"/><circle cx="7" cy="11" r="4.8" fill="#ea4335"/><circle cx="29" cy="7" r="5" fill="#34a853"/><circle cx="13" cy="30" r="4.5" fill="#f9ab00"/><circle cx="19" cy="19" r="6.4" fill="#1a73e8"/></svg>Hongwei Hu</a>
     <nav class="main-nav" aria-label="Main navigation">
+      <a href="#news">News</a>
       <a href="#research"><span>01</span> Research</a>
       <a href="#publications"><span>02</span> Publications</a>
       <a href="#projects"><span>03</span> Projects</a>
@@ -228,6 +238,13 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  buttons.forEach((b,i)=>b.addEventListener('click',()=>render(i)));render(0);
 })();
 </script>
+    </section>
+
+    <section class="news" id="news" aria-labelledby="news-h">
+      <h2 id="news-h">News</h2>
+      <ul>
+        <li><time datetime="2026">2026</time><p>I was selected for the <a href="https://rczx.cast.org.cn/sy/tzgg/art/2026/art_3c9cc64b5a914fa2b0e43e113ce66c39.html" target="_blank" rel="noopener noreferrer" title="中国科协青年科技人才培育工程博士生专项计划">doctoral track of the Young Talent Development Program</a> run by the China Association for Science and Technology (CAST).</p></li>
+      </ul>
     </section>
 
     <section class="chapter research" id="research" aria-labelledby="research-h">
