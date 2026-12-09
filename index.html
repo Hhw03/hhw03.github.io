@@ -158,6 +158,25 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 .news li+li{margin-top:20px}
 @media(max-width:800px){.news{grid-template-columns:1fr;gap:16px;padding:27px 0}.news li{font-size:16px;gap:14px}}
 @media(max-width:580px){.news{grid-template-columns:auto 1fr;align-items:center;gap:10px 16px}.news ul,.news li:only-child{display:contents}.news li:only-child time{justify-self:start}.news li:only-child p,.news li:not(:only-child){grid-column:1/-1}.news time{font-size:14px;padding:2px 12px}.main-nav{font-size:clamp(12px,3.5vw,14px)}}
+/* Keep cover and credit together on narrow screens. */
+.coda-label{display:grid;grid-template-columns:8px 1fr;align-items:center;align-content:start;gap:12px 9px;font-size:13px;font-weight:600;letter-spacing:.09em;padding:0}
+.coda-square{margin:0;border-radius:50%}
+.gem-art{grid-column:1/-1;width:min(156px,92%);position:relative;aspect-ratio:1;background:#edf4ff;color:#174ea6;border-radius:16px;overflow:hidden;display:grid;place-items:center;text-align:center;isolation:isolate}
+.gem-art span{padding:10px;font-size:15px;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere}
+.gem-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#edf4ff}
+.gem-art img[hidden]{display:none}
+.gem-caption{grid-column:1/-1;font:400 13px/1.5 var(--sans);color:var(--muted);letter-spacing:0}
+.personal-coda{border-color:var(--line)}
+@media(max-width:700px){
+ .personal-coda{display:grid;grid-template-columns:clamp(76px,24vw,114px) minmax(0,1fr);gap:16px;align-items:start}
+ .coda-body{display:contents}
+ .coda-label{grid-column:1;grid-row:1;gap:8px 6px;font-size:12px}
+ .gem-art{width:100%;border-radius:12px}.gem-caption{font-size:12px}
+ .gem-art span{font-size:12px;padding:5px}
+ .coda-quote{grid-column:2;grid-row:1;align-self:center;font-size:clamp(19px,5vw,24px);min-height:0;line-height:1.65}
+ .coda-meta,.music-directory{grid-column:1/-1;margin:0;min-width:0}
+ .coda-meta{gap:12px}.coda-credit{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -243,7 +262,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
     <section class="news" id="news" aria-labelledby="news-h">
       <h2 id="news-h">News</h2>
       <ul>
-        <li><time datetime="2026">2026</time><p>Selected for <abbr title="China Association for Science and Technology" style="text-decoration:none">CAST</abbr>’s <a href="https://kecaihui-tm-zz.cast.org.cn/solleva/common/notice-details?id=6d0c9d87276f4595b046c7cf9a5ac35c&amp;matchName=null" target="_blank" rel="noopener noreferrer" title="中国科协青年科技人才培育工程博士生专项计划">Young Science and Technology Talent Development Program for Doctoral Students</a>.</p></li>
+        <li><time datetime="2026">2026</time><p>I was selected for <abbr title="China Association for Science and Technology" style="text-decoration:none">CAST</abbr>’s <a href="https://kecaihui-tm-zz.cast.org.cn/solleva/common/notice-details?id=6d0c9d87276f4595b046c7cf9a5ac35c&amp;matchName=null" target="_blank" rel="noopener noreferrer" title="中国科协青年科技人才培育工程博士生专项计划">Young Science and Technology Talent Development Program for Doctoral Students</a>.</p></li>
       </ul>
     </section>
 
@@ -264,7 +283,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
         </article>
         <article class="research-card">
           <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 14 19 38l25-9"/><path d="m9 14 35 15" stroke-dasharray="3 5" stroke-width="3"/><circle cx="9" cy="14" r="5"/><circle cx="19" cy="38" r="5"/><circle cx="44" cy="29" r="5"/></svg>
-          <div><h3>Link prediction &amp; transfer</h3><p>Which patterns of link formation can transfer across different networks?</p></div>
+          <div><h3>Link prediction</h3><p>Which patterns of link formation can transfer across different networks?</p></div>
         </article>
       </div>
     </section>
@@ -293,14 +312,17 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
       <div class="talks-content chapter-body"><article class="talk-row"><span class="pub-year">2026</span><div><h3>Navigation on Spatial Networks with Structural Costs</h3><p>CCCN 2026 &nbsp;·&nbsp; Urumqi, China</p></div></article></div>
     </section>
 <section class="personal-coda" id="personal-note" aria-label="邓紫棋歌词摘句">
- <div class="coda-label"><i class="coda-square" aria-hidden="true"></i><div>GEM</div></div>
+ <div class="coda-label"><i class="coda-square" aria-hidden="true"></i><div>GEM</div>
+  <div class="gem-art" id="gem-art"></div>
+  <div class="gem-caption" id="gem-caption"></div>
+ </div>
  <div class="coda-body">
   <p class="coda-quote" id="gem-quote" aria-live="polite" aria-atomic="true">未来何从何去，你快乐我也就没关系。</p>
   <div class="coda-meta"><p class="coda-credit" id="gem-credit"><b>G.E.M. 邓紫棋</b><span>／</span>《多远都要在一起》</p><div class="coda-controls"><a class="coda-source" id="gem-source" href="https://www.youtube.com/watch?v=D9ksLn6hZ7Q" target="_blank" rel="noopener noreferrer">查看来源 ↗</a><button class="coda-next" id="gem-next" type="button">换一句<span aria-hidden="true">↗</span></button></div></div>
   <details class="music-directory" id="gem-directory">
-   <summary>专辑目录<span>2008–2025 · 16 张专辑与 EP</span></summary>
+   <summary>专辑目录<span>2008–2025 · 15 张专辑与 EP</span></summary>
    <p class="music-intro">录音室专辑、EP、精选与重录作品。展开专辑，点击歌名进入音乐平台查看歌曲与歌词。曲目按所链接的发行版本列出；<a href="https://music.apple.com/hk/artist/g-e-m/425208570" target="_blank" rel="noopener noreferrer">G.E.M. 音乐主页 ↗</a></p>
-   <div class="music-search-row"><label class="music-search-label" for="gem-search">搜索专辑或歌曲<input class="music-search" id="gem-search" type="search" placeholder="泡沫 / MySecret" autocomplete="off"></label><p class="music-results" id="gem-results" role="status" aria-live="polite">16 张专辑与 EP</p></div>
+   <div class="music-search-row"><label class="music-search-label" for="gem-search">搜索专辑或歌曲<input class="music-search" id="gem-search" type="search" placeholder="泡沫 / MySecret" autocomplete="off"></label><p class="music-results" id="gem-results" role="status" aria-live="polite">15 张专辑与 EP</p></div>
    <div class="music-albums">
     <details class="music-album" data-album="I AM GLORIA">
      <summary>
@@ -384,25 +406,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
       <li data-track="天空沒有極限"><a class="music-track" href="https://music.apple.com/hk/album/%E5%A4%A9%E7%A9%BA%E6%B2%92%E6%9C%89%E6%A5%B5%E9%99%90/1641502284?i=1641502434&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="天空沒有極限，音乐平台歌曲页"><span class="track-number">14</span><span class="track-title">天空沒有極限</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
      </ol>
     </details>
-    <details class="music-album" data-album="童话的休止符">
-     <summary>
-      <img class="album-cover" src="./assets/gem-covers/tales-of-gem.webp" width="48" height="48" loading="lazy" decoding="async" alt="">
-      <span class="album-label"><span class="album-title">童话的休止符</span><span class="album-meta"><span class="album-year">2019</span><span class="album-count">9 首</span></span></span>
-     </summary>
-     <p class="album-info">录音室专辑 · <a class="album-source" href="https://www.5music.com.tw/Cdlist-C.asp?cdno=440415678843" target="_blank" rel="noopener noreferrer">实体发行资料 ↗</a></p>
-     <ol class="music-tracks">
-      <li data-track="倒數"><a class="music-track" href="https://music.apple.com/hk/album/%E5%80%92%E6%95%B8/1422581993?i=1422581998&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="倒數，音乐平台歌曲页"><span class="track-number">01</span><span class="track-title">倒數</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="錯過不錯"><a class="music-track" href="https://music.apple.com/hk/album/%E9%8C%AF%E9%81%8E%E4%B8%8D%E9%8C%AF/1422581993?i=1422582000&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="錯過不錯，音乐平台歌曲页"><span class="track-number">02</span><span class="track-title">錯過不錯</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="另一個童話"><a class="music-track" href="https://music.apple.com/hk/album/%E5%8F%A6%E4%B8%80%E5%80%8B%E7%AB%A5%E8%A9%B1/1422581993?i=1422582001&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="另一個童話，音乐平台歌曲页"><span class="track-number">03</span><span class="track-title">另一個童話</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="那一夜"><a class="music-track" href="https://music.apple.com/hk/album/%E9%82%A3%E4%B8%80%E5%A4%9C/1438724940?i=1438724946&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="那一夜，音乐平台歌曲页"><span class="track-number">04</span><span class="track-title">那一夜</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="毒蘋果"><a class="music-track" href="https://music.apple.com/hk/album/%E6%AF%92%E8%98%8B%E6%9E%9C/1438724940?i=1438724949&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="毒蘋果，音乐平台歌曲页"><span class="track-number">05</span><span class="track-title">毒蘋果</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="突然之間"><a class="music-track" href="https://music.apple.com/hk/album/%E7%AA%81%E7%84%B6%E4%B9%8B%E9%96%93/1438724940?i=1438725311&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="突然之間，音乐平台歌曲页"><span class="track-number">06</span><span class="track-title">突然之間</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="岩石裡的花"><a class="music-track" href="https://music.apple.com/hk/album/%E5%B2%A9%E7%9F%B3%E8%A3%A1%E7%9A%84%E8%8A%B1/1445400716?i=1445400834&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="岩石裡的花，音乐平台歌曲页"><span class="track-number">07</span><span class="track-title">岩石裡的花</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="Why"><a class="music-track" href="https://music.apple.com/hk/album/why/1445400716?i=1445400983&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="Why，音乐平台歌曲页"><span class="track-number">08</span><span class="track-title">Why</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-      <li data-track="睡皇后"><a class="music-track" href="https://music.apple.com/hk/album/%E7%9D%A1%E7%9A%87%E5%90%8E/1445400716?i=1445400999&amp;uo=4" target="_blank" rel="noopener noreferrer" aria-label="睡皇后，音乐平台歌曲页"><span class="track-number">09</span><span class="track-title">睡皇后</span><span class="track-arrow" aria-hidden="true">↗</span></a></li>
-     </ol>
-    </details>
-    <details class="music-album" data-album="摩天动物园">
+<details class="music-album" data-album="摩天动物园">
      <summary>
       <img class="album-cover" src="./assets/gem-covers/city-zoo.webp" width="48" height="48" loading="lazy" decoding="async" alt="">
       <span class="album-label"><span class="album-title">摩天动物园</span><span class="album-meta"><span class="album-year">2019</span><span class="album-count">13 首</span></span></span>
@@ -619,6 +623,55 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  const lines=Array.isArray(window.GEM_LYRICS)?window.GEM_LYRICS.filter(x=>x&&typeof x.text==='string'&&x.text.trim()):[];
  const q=document.getElementById('gem-quote'),button=document.getElementById('gem-next'),source=document.getElementById('gem-source');
  const officialSources=new Map([["少年与海","https://cn.iamgem.com/video/g-e-m-dengziqishaonianyuhaiguanfangmv-dibazhang-qishilurevelation/"],["HELL","https://cn.iamgem.com/video/g-e-m-dengziqihellguanfangmv-dierzhang-qishilurevelation/"],["只有我和你的地方","https://cn.iamgem.com/video/g-e-m-dengziqizhiyouwohenidedefangguanfangmv-disanzhang-qishilurevelation/"],["你不是第一个离开的人","https://cn.iamgem.com/video/g-e-m-dengziqinibushidiyigelikaiderenguanfangmv-disizhang-qishilurevelation/"],["不想回家","https://cn.iamgem.com/video/g-e-m-dengziqibuxianghuijiaguanfangmv-diwuzhang-qishilurevelation/"],["冰河时代","https://cn.iamgem.com/video/g-e-m-dengziqibingheshidaiguanfangmv-diqizhang-qishilurevelation/"],["受难曲","https://cn.iamgem.com/video/g-e-m-dengziqishounanquguanfangmv-diliuzhang-qishilurevelation/"],["GLORIA","https://cn.iamgem.com/video/g-e-m-dengziqigloriaguanfangmv-diyizhangqishilurevelation/"],["老人与海","https://cn.iamgem.com/video/g-e-m-dengziqilaorenyuhaiguanfangmv-dijiuzhang-qishilurevelation/"],["FIND YOU","https://cn.iamgem.com/video/g-e-m-dengziqifind-youguanfangmv-dishizhang-qishilurevelation/"],["离心力","https://cn.iamgem.com/video/g-e-m-dengziqilixinliguanfangmv-dishiyizhang-qishilurevelation/"],["让世界暂停一分钟","https://cn.iamgem.com/video/g-e-m-dengziqirangshijiezantingyifenzhongguanfangmv-dishierzhang-qishilurevelation/"],["夜的尽头","https://cn.iamgem.com/video/g-e-m-dengziqiyedejintouguanfangmv-dishisanzhang-qishilurevelation/"],["天空没有极限","https://cn.iamgem.com/video/g-e-m-dengziqitiankongmeiyoujixianguanfangmv-dishisizhang-qishilurevelation/"]]);
+ // Match original albums and EPs explicitly, independent of search and grouping.
+ const releases={
+  "新的心跳": "多远都要在一起 一路逆风 于是 再见 瞬间 盲点 来自天堂的魔鬼 新的心跳 单行的轨道 查克靠近",
+  "Xposed": "泡沫 下一秒 失真 奇迹",
+  "18...": "A.I.N.Y.爱你 烟熏妆",
+  "G.E.M.": "回忆的沙漏 睡公主",
+  "MySecret": "末日 我的秘密",
+  "摩天动物园": "透明 句号 差不多姑娘 摩天动物园 很久以后 好想好想你 多美丽",
+  "启示录": "GLORIA 老人与海 FINDYOU 离心力 少年与海 不想回家 冰河时代 你不是第一个离开的人 夜的尽头 天空没有极限 让世界暂停一分钟 只有我和你的地方",
+  "另一个童话": "倒数 另一个童话 错过不错",
+  "毒苹果": "那一夜 毒苹果",
+  "睡皇后": "睡皇后 岩石里的花",
+  "T.I.M.E.": "唯一"
+};
+ const byTitle=new Map(Object.entries(releases).flatMap(([album,titles])=>titles.split(' ').map(t=>[t,album])));
+ const sleeves=new Map(Array.from(document.querySelectorAll('.music-album'),el=>[el.dataset.album,el.querySelector('.album-cover').getAttribute('src')]));
+ const singles={画:1113673320,桃花诺:1504847383,偶尔:6775752328,光年之外:1190070714,喜欢你:908972117,你把我灌醉:6775751958,孤独:1534552419,平凡天使:1549549398,超能力:1560287056,两个你:1597259815,平行世界:1551967897,万国觉醒:1540817005,爱如意:1402604390,心之焰:1263828684,穿越火线:1269161431,有心人:1104580345,给你的歌:1111242475};
+ const art=document.getElementById('gem-art'),caption=document.getElementById('gem-caption'),sleeveCache=new Map();
+ let artVersion=0;
+ async function updateArtwork(song,sourceUrl){
+  const version=++artVersion,album=byTitle.get(song.replace(/\s/g,'')),local=sleeves.get(album);
+  const label=document.createElement('span');
+  label.textContent=song;art.replaceChildren(label);caption.textContent=local?album:'';
+  function show(url,title,backup){
+   if(version!==artVersion)return;
+   const img=new Image();img.referrerPolicy='no-referrer';img.alt=title;img.hidden=true;
+   img.onload=()=>{if(version===artVersion){label.hidden=true;img.hidden=false;caption.textContent=title}};
+   img.onerror=()=>{img.remove();if(version===artVersion&&backup)backup()};
+   art.append(img);img.src=url;
+  }
+  function thumbnail(){
+   if(version!==artVersion)return;
+   const video=(sourceUrl||'').match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})(?:&|$)/);
+   if(video)show('https://i.ytimg.com/vi/'+video[1]+'/hqdefault.jpg','视频封面');
+  }
+  if(local){show(local,album,thumbnail);return}
+  const id=singles[song];
+  if(!id){thumbnail();return}
+  if(!sleeveCache.has(id)){
+   const request=Promise.resolve().then(()=>fetch('https://itunes.apple.com/lookup?id='+id+'&country=us',{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(3200)}))
+    .then(r=>r.json()).then(data=>{
+     const url=data.results?.[0]?.artworkUrl100;
+     return /^https:\/\/is\d+(-ssl)?\.mzstatic\.com\//.test(url||'')?url.replace('100x100bb','320x320bb'):null;
+    }).catch(()=>null);
+   sleeveCache.set(id,request);
+  }
+  const imageURL=await sleeveCache.get(id);
+  if(imageURL)show(imageURL,'发行封面',thumbnail);else thumbnail();
+ }
  const key='hhw-gem-last-id-v1';let lastId=null,index=-1;
  try{lastId=localStorage.getItem(key)}catch(e){}
  function pickOther(previous){if(lines.length<2)return 0;const n=Math.floor(Math.random()*(lines.length-(previous>=0&&previous<lines.length?1:0)));return previous>=0&&previous<lines.length&&n>=previous?n+1:n;}
@@ -627,6 +680,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
   const line=lines[index];q.textContent=line.text;
   document.getElementById('gem-credit').textContent='G.E.M. 邓紫棋 ／《'+line.song+'》';
   const url=officialSources.get(line.song)||line.sourceUrl;
+  updateArtwork(line.song,url);
   source.hidden=!url;if(url)source.href=url;
   source.setAttribute('aria-label','《'+line.song+'》来源');
   button.hidden=lines.length<2;
