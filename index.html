@@ -166,6 +166,11 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 .gem-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#edf4ff}
 .gem-art img[hidden]{display:none}
 .gem-caption{grid-column:1/-1;font:400 13px/1.5 var(--sans);color:var(--muted);letter-spacing:0}
+.gem-picks{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.gem-picks[hidden]{display:none}
+.gem-picks button{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:500 12px/1.5 var(--sans);padding:6px 10px;min-height:32px;cursor:pointer}
+.gem-picks button:hover,.gem-picks button[aria-pressed="true"]{background:#edf4ff;color:#174ea6;border-color:#d8e5f8}
+.gem-picks button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .personal-coda{border-color:var(--line)}
 @media(max-width:700px){
  .personal-coda{display:grid;grid-template-columns:clamp(76px,24vw,114px) minmax(0,1fr);gap:16px;align-items:start}
@@ -174,7 +179,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  .gem-art{width:100%;border-radius:12px}.gem-caption{font-size:12px}
  .gem-art span{font-size:12px;padding:5px}
  .coda-quote{grid-column:2;grid-row:1;align-self:center;font-size:clamp(19px,5vw,24px);min-height:0;line-height:1.65}
- .coda-meta,.music-directory{grid-column:1/-1;margin:0;min-width:0}
+ .coda-meta,.music-directory,.gem-picks{grid-column:1/-1;margin:0;min-width:0}
  .coda-meta{gap:12px}.coda-credit{font-size:12px}
 }
 </style>
@@ -319,6 +324,10 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  <div class="coda-body">
   <p class="coda-quote" id="gem-quote" aria-live="polite" aria-atomic="true">未来何从何去，你快乐我也就没关系。</p>
   <div class="coda-meta"><p class="coda-credit" id="gem-credit"><b>G.E.M. 邓紫棋</b><span>／</span>《多远都要在一起》</p><div class="coda-controls"><a class="coda-source" id="gem-source" href="https://www.youtube.com/watch?v=D9ksLn6hZ7Q" target="_blank" rel="noopener noreferrer">查看来源 ↗</a><button class="coda-next" id="gem-next" type="button">换一句<span aria-hidden="true">↗</span></button></div></div>
+  <div class="gem-picks" id="gem-picks" role="group" aria-label="2026 单曲摘句" hidden>
+   <button type="button" data-pick="gem-81" aria-pressed="false">任天堂</button>
+   <button type="button" data-pick="gem-82" aria-pressed="false">自由的你</button>
+  </div>
   <details class="music-directory" id="gem-directory">
    <summary>专辑目录<span>2008–2025 · 15 张专辑与 EP</span></summary>
    <p class="music-intro">录音室专辑、EP、精选与重录作品。展开专辑，点击歌名进入音乐平台查看歌曲与歌词。曲目按所链接的发行版本列出；<a href="https://music.apple.com/hk/artist/g-e-m/425208570" target="_blank" rel="noopener noreferrer">G.E.M. 音乐主页 ↗</a></p>
@@ -617,7 +626,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
   </footer>
   <!-- Load asynchronously so the counter never blocks the homepage. -->
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<script src="./gem-lyrics.js?v=20261102"></script>
+<script src="./gem-lyrics.js?v=20261211"></script>
 <script>
 (()=>{
  const lines=Array.isArray(window.GEM_LYRICS)?window.GEM_LYRICS.filter(x=>x&&typeof x.text==='string'&&x.text.trim()):[];
@@ -639,7 +648,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 };
  const byTitle=new Map(Object.entries(releases).flatMap(([album,titles])=>titles.split(' ').map(t=>[t,album])));
  const sleeves=new Map(Array.from(document.querySelectorAll('.music-album'),el=>[el.dataset.album,el.querySelector('.album-cover').getAttribute('src')]));
- const singles={画:1113673320,桃花诺:1504847383,偶尔:6775752328,光年之外:1190070714,喜欢你:908972117,你把我灌醉:6775751958,孤独:1534552419,平凡天使:1549549398,超能力:1560287056,两个你:1597259815,平行世界:1551967897,万国觉醒:1540817005,爱如意:1402604390,心之焰:1263828684,穿越火线:1269161431,有心人:1104580345,给你的歌:1111242475};
+ const singles={画:1113673320,桃花诺:1504847383,偶尔:6775752328,光年之外:1190070714,喜欢你:908972117,你把我灌醉:6775751958,孤独:1534552419,平凡天使:1549549398,超能力:1560287056,两个你:1597259815,平行世界:1551967897,万国觉醒:1540817005,爱如意:1402604390,心之焰:1263828684,穿越火线:1269161431,有心人:1104580345,给你的歌:1111242475,任天堂:6833405330,自由的你:6815092481};
  const art=document.getElementById('gem-art'),caption=document.getElementById('gem-caption'),sleeveCache=new Map();
  let artVersion=0;
  async function updateArtwork(song,sourceUrl){
@@ -672,7 +681,8 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
   const imageURL=await sleeveCache.get(id);
   if(imageURL)show(imageURL,'发行封面',thumbnail);else thumbnail();
  }
- const key='hhw-gem-last-id-v1';let lastId=null,index=-1;
+ const picks=document.getElementById('gem-picks'),pickButtons=Array.from(picks.querySelectorAll('[data-pick]'));
+ const key='hhw-gem-last-id-v1';let lastId=null,index=-1,changeTimer;
  try{lastId=localStorage.getItem(key)}catch(e){}
  function pickOther(previous){if(lines.length<2)return 0;const n=Math.floor(Math.random()*(lines.length-(previous>=0&&previous<lines.length?1:0)));return previous>=0&&previous<lines.length&&n>=previous?n+1:n;}
  function render(){
@@ -684,13 +694,24 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
   source.hidden=!url;if(url)source.href=url;
   source.setAttribute('aria-label','《'+line.song+'》来源');
   button.hidden=lines.length<2;
+  for(const pick of pickButtons)pick.setAttribute('aria-pressed',String(pick.dataset.pick===line.id));
   try{localStorage.setItem(key,line.id)}catch(e){}
  }
  index=pickOther(lines.findIndex(x=>x.id===lastId));render();
  button.addEventListener('click',()=>{
   button.disabled=true;q.classList.add('changing');
-  setTimeout(()=>{index=pickOther(index);render();q.classList.remove('changing');button.disabled=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);
+  changeTimer=setTimeout(()=>{index=pickOther(index);render();q.classList.remove('changing');button.disabled=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);
  });
+ for(const pick of pickButtons){
+  const target=lines.findIndex(line=>line.id===pick.dataset.pick);
+  pick.hidden=target<0;
+  if(target<0)continue;
+  picks.hidden=false;
+  pick.addEventListener('click',()=>{
+   clearTimeout(changeTimer);q.classList.remove('changing');button.disabled=false;
+   index=target;render();
+  });
+ }
  const search=document.getElementById('gem-search'),cards=Array.from(document.querySelectorAll('.music-album')),results=document.getElementById('gem-results');
  const normalize=s=>s.normalize('NFKC').toLocaleLowerCase().trim();
  search.addEventListener('input',()=>{

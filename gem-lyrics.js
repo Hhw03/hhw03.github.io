@@ -1,5 +1,6 @@
-// 原有 30 条摘句已补充来源；新增 50 条短摘句，共 80 条。
-// 来源核对日期：2026-10-07。文本统一使用简体，标点按网页展示整理。
+// G.E.M. 摘句，共 82 条；新增两首 2026 年单曲。
+// 来源核对日期见条目。文本统一使用简体，标点按网页展示整理。
+// artist-post-lyrics：摘句与歌手发布帖核对。
 // official-lyrics：摘句与官方发布页说明栏歌词核对。
 // official-release-platform-lyrics：官方来源确认歌曲及演唱归属，摘句另与音乐平台/歌词页交叉核对，仍需官方逐字复核。
 // sourceUrl 保留可核验的官方发布页；翻唱、改编及特定现场版本在记录中注明。
@@ -841,5 +842,25 @@ window.GEM_LYRICS = [
     "sourceUrl": "https://www.youtube.com/watch?v=D7oQ2Yi_y2I",
     "verificationStatus": "official-lyrics",
     "verifiedAt": "2026-10-07"
+  },
+  {
+    "id": "gem-81",
+    "text": "我活在我的任天堂",
+    "song": "任天堂",
+    "artist": "G.E.M. 邓紫棋",
+    "source": "G.E.M. 官方 YouTube 发布页",
+    "sourceUrl": "https://www.youtube.com/watch?v=P00XM32GSN8",
+    "verificationStatus": "artist-post-lyrics",
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "gem-82",
+    "text": "你是我的地平线",
+    "song": "自由的你",
+    "artist": "G.E.M. 邓紫棋",
+    "source": "G.E.M. 官方 YouTube 发布页",
+    "sourceUrl": "https://www.youtube.com/watch?v=cWZvojeFbXo",
+    "verificationStatus": "official-release-platform-lyrics",
+    "verifiedAt": "2026-12-11"
   }
 ];
