@@ -182,6 +182,74 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  .coda-meta,.music-directory,.gem-picks{grid-column:1/-1;margin:0;min-width:0}
  .coda-meta{gap:12px}.coda-credit{font-size:12px}
 }
+/* Interactive research figures */
+#graph{touch-action:manipulation;overflow:visible}
+#graph .point{cursor:pointer;outline:none}
+#graph .point:focus-visible .rim{stroke:#0842a0;stroke-width:2.5;opacity:1}
+#graph .point .dot,#graph .edge{transition:opacity .15s}
+#graph .point .rim{fill:none;stroke:#1a73e8;stroke-width:2;opacity:0}
+#graph .chosen .rim{opacity:1}
+#graph .candidate .rim{opacity:1;stroke:#d93025}
+#graph .observed{stroke:#185abc;stroke-width:2.3}
+#graph .quiet .dot{opacity:.36}
+#graph .quiet.edge{opacity:.23}
+#graph .suggestion{fill:none;stroke:#d93025;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:5 6}
+#graph[data-mode="1"] .edge{stroke:#1967d2;stroke-width:1.7;transition:none}
+#graph[data-mode="1"] .point{cursor:default}
+#graph[data-mode="1"] .point.inactive .dot{opacity:.15}
+#graph .halo{pointer-events:none}
+#graph .point .hit{fill:transparent}
+#graph .ink{pointer-events:none}
+.model .modes button,.demo-tabs button{transition:background-color .18s,color .18s}
+.model figcaption{position:relative}
+#note,.history-bar{height:40px;margin:4px 0 0;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+#note{line-height:1.35;text-wrap:balance}
+.history-bar{gap:10px;color:var(--muted);font-size:13px}
+.history-bar input{width:36%;max-width:185px;min-width:70px;accent-color:var(--blue);cursor:pointer;margin:0;height:32px}
+.history-bar output{min-width:90px;text-align:left}
+#note[hidden],.history-bar[hidden],.replay[hidden]{display:none}
+.history-bar .time-label{white-space:nowrap}
+#graph .point.inactive .halo{opacity:.025}
+@media(max-width:580px){
+ .history-bar{gap:6px;font-size:12px}
+ .history-bar input{width:30%}
+ .history-bar output{min-width:79px}
+}
+@media(max-width:365px){
+ .history-bar .time-label{font-size:0}
+ .history-bar .time-label::before{content:'Example';font-size:12px}
+}
+.demo{order:-1;margin:0 0 22px;display:grid;justify-items:center;gap:9px}
+.demo svg.scene{width:100%;height:auto;max-width:336px;overflow:visible}
+.demo svg text{font:500 14px var(--sans);fill:#536171;text-anchor:middle}
+.demo-controls,.demo-tabs,.replay{display:flex;align-items:center;justify-content:center}
+.demo-controls{gap:8px;color:var(--muted);font-size:14px;max-width:100%;flex-wrap:wrap}
+.demo-tabs{background:#e9eef6;border-radius:24px;padding:3px}
+.demo-tabs button,.replay{border:0;background:none;color:#444746;padding:6px 13px;min-height:32px;border-radius:30px;line-height:1.2}
+.demo-tabs button:hover{background:#dce6f6}
+.demo-tabs button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #1635661c}
+.replay{width:36px;height:36px;padding:0;color:var(--blue);flex:none}
+.replay:hover,.replay:focus-visible{background:#dfebfd}
+.replay svg{width:20px;height:20px}
+.demo .metric{font-variant-numeric:tabular-nums}
+@media(min-width:971px) and (max-width:1180px){
+ .demo svg text{font-size:16px}
+}
+@media(min-width:801px) and (max-width:970px){
+ .demo-tabs button{padding:6px 9px}
+ .demo-controls{gap:4px;font-size:13px}
+ .project-card{padding:16px}
+ .demo svg text{font-size:20px}
+}
+@media(max-width:365px){
+ .demo-tabs button{padding:6px 9px}
+ .demo-controls{gap:4px}
+ .project-card{padding:18px}
+ .demo svg text{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ #graph .point .dot,#graph .edge,.model .modes button,.demo-tabs button{transition:none}
+}
 </style>
 </head>
 <body>
@@ -210,58 +278,13 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
         </div>
         </div>
 <figure class="model" aria-label="Interactive illustration of network reconstruction and prediction">
-<svg id="graph" viewBox="0 0 560 316" role="img" aria-label="An illustrative network with four interconnected communities"></svg>
+<svg id="graph" viewBox="0 0 560 316" role="group" aria-label="Example network with four communities. Select a node or use arrow keys to move between nodes. Press Escape to reset."></svg>
 <figcaption>
 <div class="modes" role="group" aria-label="Network view"><button aria-pressed="true">Observe</button><button aria-pressed="false">Reconstruct</button><button aria-pressed="false">Predict</button></div>
-<p id="note" aria-live="polite">Illustrative network · A snapshot of current connections.</p>
+<p id="note" aria-live="polite">Select a node to explore its neighbors.</p>
 </figcaption>
 </figure>
-<script>
-(()=>{
- const svg=document.getElementById('graph'),buttons=[...document.querySelectorAll('.modes button')],note=document.getElementById('note');
- const captions=[note.textContent,'Darker links suggest earlier connections.','Dashed lines show possible future links.'];
- const blue='#2876ed', colors=[blue,'#ea4335','#10a565','#f9ab00'];
- const pts=[],edges=[],seen=new Set();
- let seed=887;
- function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
- const hubs=[[116,182,92,88],[250,92,106,77],[318,227,99,75],[450,127,88,93]];
- hubs.forEach(([x,y,w,h],g)=>{
-  pts.push([x,y,g,12]);
-  for(let i=1;i<=22;i++){
-   const a=i*2.4+g*.92+random()*.45,r=Math.sqrt(i/22)*(.84+random()*.18);
-   pts.push([Math.round(x+Math.cos(a)*r*w),Math.round(y+Math.sin(a)*r*h),g,i%7===0?7:2.4+random()*2.2]);
-  }
- });
- function connect(i,j){
-  let key=[i,j].sort((a,b)=>a-b).join('-');
-  if(!seen.has(key)){seen.add(key);edges.push([i,j,random()])}
- }
- pts.forEach(([x,y,g],i)=>{
-  const near=pts.map(([u,v],j)=>[j,Math.hypot(u-x,v-y)]).sort((a,b)=>a[1]-b[1]);
-  near.slice(1,i%23===0?10:4).forEach(([j])=>connect(i,j));
-  if(i%4===0&&i%23)connect(i,g*23);
- });
- [[0,23],[23,46],[46,69],[23,69],[0,46],[14,60],[34,77],[7,37]].forEach(([a,b])=>connect(a,b));
- const future=[[0,69],[21,46],[23,76]];
- function line(a,b,c,w,o,d=''){
-  const [x,y]=pts[a],[u,v]=pts[b];
-  return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" '+d+'/>';
- }
- function render(mode){
-  let out='';
-  for(const [a,b,t] of edges)out+=line(a,b,mode===1?'#0757c9':'#76a8f6',mode===1?1.85:1.3,mode===1?.09+.9*t*t:mode===2?.42:.68);
-  if(mode===2) for(const [a,b] of future)out+=line(a,b,'#d93025',2.8,1,'stroke-dasharray="6 5"');
-  pts.forEach(([x,y,g,r],i)=>{
-   const color=i%23===0||i%7===0?colors[g]:i%3===0?'#90b9ff':blue;
-   if(r===12)out+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+color+'" opacity=".11"/>';
-   out+='<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" fill="'+color+'" stroke="white" stroke-width="'+(r>6?2:1)+'"/>';
-  });
-  svg.innerHTML=out;note.textContent=captions[mode];
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
- }
- buttons.forEach((b,i)=>b.addEventListener('click',()=>render(i)));render(0);
-})();
-</script>
+
     </section>
 
     <section class="news" id="news" aria-labelledby="news-h">
@@ -617,6 +640,506 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  </div>
 </section>
   </main>
+<script>
+/* Illustrative networks and sequences. All computations run locally. */
+(() => {
+ 'use strict';
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ const ns = 'http://www.w3.org/2000/svg';
+ function svg(parent, tag, attrs, content) {
+   const el = document.createElementNS(ns, tag);
+   for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+   if (content !== undefined) el.textContent = content;
+   parent.append(el);
+   return el;
+ }
+ function button(parent, label, click) {
+   const el = document.createElement('button');
+   el.type = 'button';
+   el.textContent = label;
+   el.addEventListener('click', click);
+   parent.append(el);
+   return el;
+ }
+ function replay(parent, label, click) {
+   const el = button(parent, '', click);
+   el.className = 'replay';
+   el.title = label;
+   el.setAttribute('aria-label', label);
+   return el;
+ }
+ function setIcon(el, pause, resume = false) {
+   el.replaceChildren();
+   const icon = svg(el, 'svg', {viewBox:'0 0 24 24','aria-hidden':true});
+   if (resume) {
+     svg(icon,'path',{d:'M7 4L20 12 7 20Z',fill:'currentColor'});
+     return;
+   }
+   svg(icon, 'path', {d:pause?'M9 6v12 M15 6v12':'M4 5v5h5 M4.5 10a8 8 0 1 1 1 7',
+     fill:'none',stroke:'currentColor','stroke-width':pause?3:2,'stroke-linecap':'round','stroke-linejoin':'round'});
+ }
+ function animate(el, frames, duration, delay = 0) {
+   if (!reduce.matches && el.animate) el.animate(frames, {duration,delay,easing:'ease-out',fill:'backwards'});
+ }
+ function drawLine(el, delay, duration, reverse = false) {
+   const length = el.getTotalLength();
+   animate(el, [
+     {strokeDasharray:length,strokeDashoffset:reverse?-length:length},
+     {strokeDasharray:length,strokeDashoffset:0}
+   ], duration, delay);
+ }
+ function hero() {
+ const blue='#2876ed', colors=[blue,'#ea4335','#10a565','#f9ab00'];
+ const pts=[],edges=[],seen=new Set();
+ let seed=887;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ const hubs=[[116,182,92,88],[250,92,106,77],[318,227,99,75],[450,127,88,93]];
+ hubs.forEach(([x,y,w,h],g)=>{
+  pts.push([x,y,g,12]);
+  for(let i=1;i<=22;i++){
+   const a=i*2.4+g*.92+random()*.45,r=Math.sqrt(i/22)*(.84+random()*.18);
+   pts.push([Math.round(x+Math.cos(a)*r*w),Math.round(y+Math.sin(a)*r*h),g,i%7===0?7:2.4+random()*2.2]);
+  }
+ });
+ function connect(i,j){
+  let key=[i,j].sort((a,b)=>a-b).join('-');
+  if(!seen.has(key)){seen.add(key);edges.push([i,j,random()])}
+ }
+ pts.forEach(([x,y,g],i)=>{
+  const near=pts.map(([u,v],j)=>[j,Math.hypot(u-x,v-y)]).sort((a,b)=>a[1]-b[1]);
+  near.slice(1,i%23===0?10:4).forEach(([j])=>connect(i,j));
+  if(i%4===0&&i%23)connect(i,g*23);
+ });
+ [[0,23],[23,46],[46,69],[23,69],[0,46],[14,60],[34,77],[7,37]].forEach(([a,b])=>connect(a,b));
+   const graph = document.getElementById('graph');
+   const instructions = graph.getAttribute('aria-label');
+   const modes = [...document.querySelectorAll('.modes button')];
+   const note = document.getElementById('note');
+   const neighbors = pts.map(() => new Set());
+   for (const [a,b] of edges) { neighbors[a].add(b); neighbors[b].add(a); }
+   // Show one possible history. The seeded ages do not come from an empirical dataset.
+   const ordered = edges.slice().sort((a,b) => b[2]-a[2]);
+   const first = pts.map(() => edges.length);
+   const lines = ordered.map(([a,b],i) => {
+     first[a] = Math.min(first[a], i);
+     first[b] = Math.min(first[b], i);
+     return svg(graph, 'line', {x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],
+       class:'edge',stroke:'#76a8f6','stroke-width':1.3,opacity:.68});
+   });
+   const suggestions = svg(graph,'g',{class:'ink','aria-hidden':true});
+   const nodes = pts.map(([x,y,g,r],i) => {
+     const color = i%23===0 || i%7===0 ? colors[g] : i%3===0 ? '#90b9ff' : blue;
+     const group = svg(graph,'g',{class:'point',transform:'translate('+x+' '+y+')',
+       role:'button',tabindex:i===0?0:-1,'aria-label':'Node '+(i+1)+', '+neighbors[i].size+' neighbors'});
+     if (r===12) svg(group,'circle',{class:'halo',r:21,fill:color,opacity:.11});
+     svg(group,'circle',{class:'hit',r:Math.max(11,r+4)});
+     svg(group,'circle',{class:'rim',r:r+4});
+     svg(group,'circle',{class:'dot',r:r.toFixed(1),fill:color,stroke:'white','stroke-width':r>6?2:1});
+     return group;
+   });
+
+   let mode = 0, selected = null, shown, cursor = 0, frame = 0;
+   const bar = document.createElement('div');
+   bar.className = 'history-bar';
+   bar.hidden = true;
+   note.after(bar);
+   const timeLabel = document.createElement('span');
+   timeLabel.className = 'time-label';
+   timeLabel.textContent = 'Example history';
+   bar.append(timeLabel);
+   const play = replay(bar,'Replay link history',() => frame ? pause() : run());
+   const slider = document.createElement('input');
+   slider.type = 'range';
+   slider.min = 0;
+   slider.max = edges.length;
+   slider.value = edges.length;
+   slider.setAttribute('aria-label','Illustrative link history, from earliest to latest');
+   const count = document.createElement('output');
+   count.setAttribute('aria-live','off');
+   bar.append(slider,count);
+   function scrub(n) {
+     slider.value = n;
+     count.textContent = n+' / '+edges.length+' links';
+     slider.setAttribute('aria-valuetext',count.textContent);
+     lines.forEach((line,i) => line.setAttribute('opacity',i<n ? .23+.75*ordered[i][2] : 0));
+     nodes.forEach((node,i) => node.classList.toggle('inactive',first[i]>=n));
+   }
+   function pause() {
+     cancelAnimationFrame(frame);
+     frame = 0;
+     play.setAttribute('aria-label',play.title = +slider.value===edges.length ? 'Replay link history' : 'Play link history');
+     setIcon(play,false,+slider.value!==edges.length);
+   }
+   function run() {
+     pause();
+     const from = +slider.value===edges.length ? 0 : +slider.value;
+     const start = performance.now();
+     play.setAttribute('aria-label',play.title = 'Pause link history');
+     setIcon(play,true);
+     let last = -1;
+     function step(now) {
+       const n = Math.min(edges.length, from+Math.floor(Math.max(0,now-start)*edges.length/3600));
+       if (n!==last) { scrub(n); last = n; }
+       if (n===edges.length) pause();
+       else frame = requestAnimationFrame(step);
+     }
+     step(start);
+   }
+   slider.addEventListener('input',() => { scrub(+slider.value); pause(); });
+
+   // Rank only non-edges. Break score ties by distance for visual legibility.
+   function candidates(a) {
+     return pts.map(([x,y],b) => ({
+       b, distance:Math.hypot(x-pts[a][0],y-pts[a][1]),
+       score:[...neighbors[b]].filter(v => neighbors[a].has(v)).length
+     })).filter(p => p.b!==a && !neighbors[a].has(p.b) && p.score>0)
+       .sort((p,q) => q.score-p.score || q.distance-p.distance).slice(0,3);
+   }
+   function highlight(i) {
+     if (mode===1 || shown===i) return;
+     shown = i;
+     const a = i===null && mode===2 ? 0 : i;
+     const top = mode===2 ? candidates(a) : [];
+     suggestions.replaceChildren();
+     top.forEach(({b},k) => {
+       const [x,y] = pts[a], [u,v] = pts[b];
+       const bend = (k%2===0 ? 1 : -1)*.09;
+       const d = 'M'+x+' '+y+' Q'+((x+u)/2+(y-v)*bend)+' '+((y+v)/2+(u-x)*bend)+' '+u+' '+v;
+       const path = svg(suggestions,'path',{class:'suggestion',d});
+       animate(path,[{opacity:0,strokeDashoffset:30},{opacity:1,strokeDashoffset:0}],500,k*100);
+     });
+     lines.forEach((line,j) => {
+       const [u,v] = ordered[j];
+       const incident = u===a || v===a;
+       line.classList.toggle('quiet',a!==null && !incident);
+       line.classList.toggle('observed',incident);
+     });
+     nodes.forEach((node,j) => {
+       const candidate = top.some(p => p.b===j);
+       node.classList.toggle('chosen',j===a);
+       node.classList.toggle('candidate',candidate);
+       node.classList.toggle('quiet',a!==null && j!==a && !candidate && !neighbors[a].has(j));
+     });
+     if (mode===2) {
+       note.textContent = 'Node '+(a+1)+' · Dashed links ranked by common neighbors.';
+     } else if (a!==null) {
+       const groups = new Set([...neighbors[a]].map(j => pts[j][2])).size;
+       note.textContent = 'Node '+(a+1)+' · '+neighbors[a].size+' neighbors in '+groups+(groups===1?' community':' communities');
+     } else note.textContent = 'Example network · Select a node to explore its neighbors.';
+   }
+   // A brief breadth-first wave travels over the observed edges.
+   function wave() {
+     const depth = [0], queue = [0];
+     for (const a of queue) for (const b of neighbors[a]) {
+       if (depth[b]===undefined) { depth[b] = depth[a]+1; queue.push(b); }
+     }
+     lines.forEach((line,j) => {
+       const [a,b,t] = ordered[j];
+       drawLine(line,Math.min(depth[a],depth[b])*225+t*110,420,depth[a]>depth[b]);
+     });
+     nodes.forEach((node,j) => {
+       const dot = node.querySelector('.dot');
+       animate(dot,[{transform:'scale(.72)'},{transform:'scale(1.28)'},{transform:'scale(1)'}],520,depth[j]*225);
+     });
+   }
+   function chooseMode(m) {
+     pause();
+     graph.getAnimations?.({subtree:true}).forEach(animation => animation.cancel());
+     mode = m;
+     selected = null;
+     shown = undefined;
+     graph.dataset.mode = m;
+     graph.setAttribute('aria-label', m===1 ? 'Illustrative link history. Darker links appeared earlier.' : instructions);
+     graph.setAttribute('role', m===1 ? 'img' : 'group');
+     note.hidden = m===1;
+     bar.hidden = m!==1;
+     modes.forEach((el,i) => el.setAttribute('aria-pressed',i===m));
+     nodes.forEach((node,i) => {
+       node.setAttribute('tabindex',m!==1 && i===cursor ? 0 : -1);
+       node.setAttribute('aria-hidden',m===1);
+       node.setAttribute('aria-pressed',false);
+       node.classList.remove('chosen','candidate','quiet','inactive');
+     });
+     suggestions.replaceChildren();
+     lines.forEach(line => { line.setAttribute('class','edge'); line.setAttribute('opacity',.68); });
+     if (m===1) {
+       scrub(edges.length);
+       if (!reduce.matches) run();
+     } else {
+       highlight(null);
+       if (m===0 && !reduce.matches) wave();
+     }
+   }
+   function setCursor(i) {
+     nodes[cursor].setAttribute('tabindex',-1);
+     cursor = i;
+     nodes[i].setAttribute('tabindex',0);
+   }
+   function select(i) {
+     selected = i!==selected ? i : null;
+     nodes.forEach((node,j) => node.setAttribute('aria-pressed',j===selected));
+     if (i!==null) setCursor(i);
+     highlight(selected);
+   }
+   nodes.forEach((node,i) => {
+     node.addEventListener('pointerenter',event => {
+       if (event.pointerType==='mouse' && selected===null) highlight(i);
+     });
+     node.addEventListener('pointerleave',() => highlight(selected));
+     node.addEventListener('focus',() => {
+       if (node.matches(':focus-visible')) highlight(i);
+     });
+     node.addEventListener('blur',() => highlight(selected));
+     node.addEventListener('keydown',event => {
+       if (mode===1) return;
+       if (event.key==='Enter' || event.key===' ') { event.preventDefault(); select(i); return; }
+       const vector = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[event.key];
+       if (!vector) return;
+       event.preventDefault();
+       const [dx,dy] = vector;
+       let best = Infinity, next = i;
+       pts.forEach(([x,y],j) => {
+         const u = x-pts[i][0], v = y-pts[i][1], along = u*dx+v*dy;
+         const cost = along+2*Math.abs(u*dy-v*dx);
+         if (along>0 && cost<best) { best = cost; next = j; }
+       });
+       select(null);
+       setCursor(next);
+       nodes[next].focus({preventScroll:true});
+       highlight(next);
+     });
+   });
+   graph.addEventListener('click',event => {
+     if (mode===1) return;
+     const i = nodes.indexOf(event.target.closest('.point'));
+     select(i===-1?null:i);
+   });
+   graph.addEventListener('keydown',event => { if (event.key==='Escape') select(null); });
+   modes.forEach((el,i) => el.addEventListener('click',() => chooseMode(i)));
+   reduce.addEventListener?.('change',() => { if (reduce.matches) chooseMode(mode); });
+   chooseMode(0);
+ }
+
+ const blue = '#2876ed', red = '#e94235', green = '#119963', pale = '#b9ceec';
+ function edge(root, a, b, color, width = 1.5) {
+   return svg(root,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':width,'stroke-linecap':'round'});
+ }
+ function point(root, [x,y], radius, color) {
+   return svg(root,'circle',{cx:x,cy:y,r:radius,fill:color,stroke:'#f6f8fc','stroke-width':1.7});
+ }
+ function metric(root, x, label) {
+   return svg(root,'text',{x,y:145,class:'metric'},label);
+ }
+
+ // Transfer the closing edge of a short path to a second toy network.
+ function transfer(root, option, moving) {
+   const source = [[32,83],[53,32],[101,50],[85,96],[11,54],[24,16],[97,14],[126,80],[48,111],[58,49],[119,108]];
+   const target = [[225,48],[273,27],[298,82],[245,95],[196,77],[206,24],[309,36],[280,110],[216,105],[258,82],[309,112]];
+   const context = [[4,5],[1,5],[1,6],[2,6],[2,7],[7,3],[3,8],[7,10],[8,4]];
+   if (option===0) context.push([2,3]);
+   const end = option===0 ? 2 : 3;
+   [source,target].forEach((pts,side) => {
+     const start = side?1150:0;
+     const extra = side ? [[0,5],[8,0],[2,10],[9,3],[0,4]] : [[4,0],[8,0],[9,1]];
+     for (const [a,b] of [...context,...extra]) edge(root,pts[a],pts[b],pale);
+     for (let k=0; k<end; k++) {
+       const segment = edge(root,pts[k],pts[k+1],blue,3);
+       if (moving) drawLine(segment,start+170*k,290);
+     }
+     const closure = edge(root,pts[0],pts[end],red,3);
+     if (side) closure.setAttribute('stroke-dasharray','4 6');
+     if (moving) {
+       if (side) animate(closure,[{opacity:0,strokeDashoffset:26},{opacity:1,strokeDashoffset:0}],590,1810);
+       else drawLine(closure,550,365);
+     }
+     pts.forEach((p,i) => {
+       const active = i<=end;
+       const tip = i===0 || i===end;
+       const dot = point(root,p,tip?7.8:active?6.7:i===4?5.7:4.7,tip?red:active?blue:'#7ea9eb');
+       if (tip && moving) animate(dot,[{fill:blue},{fill:red}],300,start+550);
+     });
+     metric(root,side?254:68,side?'Target':'Source');
+   });
+   const arrow = svg(root,'path',{d:'M141 63h37m-7-7 7 7-7 7',fill:'none',stroke:'#4581d6',
+     'stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'});
+   if (moving) animate(arrow,[{opacity:.15,transform:'translateX(-5px)'},{opacity:1,transform:'translateX(0)'}],390,840);
+   return 'Example: a '+(option?'square':'triangle')+' closes in the source. A dashed red line marks the analogous candidate edge in the target.';
+ }
+ // At time t compare the new score with the maximum of the preceding K scores.
+ const scores = [56,90,35,49,70,52,39,60,68,55,96,69];
+ function stoppingSteps(k) {
+   const steps = [];
+   for (let t=k; t<scores.length; t++) {
+     const max = Math.max(...scores.slice(t-k,t));
+     const stop = scores[t]>max;
+     steps.push({t,max,stop});
+     if (stop) break;
+   }
+   return steps;
+ }
+ function choice(root, option, moving) {
+   const k = [2,3,5][option], steps = stoppingSteps(k);
+   const x = i => 10+25*i, y = s => 119-s*.94;
+   const windowBox = svg(root,'rect',{x:4,y:8,width:25*k+3,height:115,rx:9,fill:'#dfebff'});
+   for (const h of [25,50,75,100]) {
+     const grid = edge(root,[5,y(h)],[315,y(h)],'#dbe4f1',1);
+     grid.setAttribute('stroke-dasharray','2 5');
+   }
+   const bars = scores.map((s,i) => svg(root,'rect',{x:x(i),y:y(s),width:16,height:119-y(s),rx:4}));
+   const threshold = edge(root,[5,0],[5+25*(k+1),0],red,2);
+   threshold.setAttribute('stroke-dasharray','4 4');
+   const result = metric(root,160,'');
+   const check = svg(root,'g',{'aria-hidden':true});
+   svg(check,'circle',{r:9,fill:green});
+   svg(check,'path',{d:'M-4 0l3 3 5-6',fill:'none',stroke:'white','stroke-width':2,
+     'stroke-linecap':'round','stroke-linejoin':'round'});
+   let last = -1;
+   function paint(index) {
+     if (index===last) return;
+     const {t,max,stop} = steps[index];
+     const prev = steps[last];
+     const offset = 25*(t-k);
+     const move = (el,dx,dy) => {
+       el.style.transform = 'translate('+dx+'px,'+dy+'px)';
+       if (prev && moving) animate(el,[{transform:'translate('+(dx-25)+'px,'+(dy?y(prev.max):0)+'px)'},{transform:el.style.transform}],175);
+     };
+     move(windowBox,offset,0);
+     move(threshold,offset,y(max));
+     bars.forEach((bar,i) => {
+       const past = i<t-k ? '#a7bddb' : blue;
+       bar.setAttribute('fill',i<t ? past : i===t ? stop?green:'#f9ab00' : '#dae3f0');
+     });
+     check.setAttribute('transform','translate('+(x(t)+8)+' '+(y(scores[t])-12)+')');
+     check.setAttribute('opacity',stop?1:0);
+     result.textContent = (stop?'Choose option ':index===steps.length-1?'No selection after option ':'Compare option ')+(t+1);
+     last = index;
+   }
+   paint(moving?0:steps.length-1);
+   const final = steps[steps.length-1];
+   return {
+     description:'Example: choose the first option that beats the previous '+k+' scores. '+(final.stop?'Option '+(final.t+1)+' is chosen.':'No option qualifies.'),
+     step:moving && steps.length>1 ? () => {
+       paint(last+1);
+       return last<steps.length-1;
+     } : null
+   };
+ }
+
+ // Greedy routing uses distance to the goal on the unprojected square grid.
+ function route(shortcut) {
+   const nodes = Array.from({length:9*7},(_,i) => [i%9,Math.floor(i/9)]);
+   const links = [], adjacent = nodes.map(()=>[]);
+   function join(a,b) { links.push([a,b]); adjacent[a].push(b); adjacent[b].push(a); }
+   nodes.forEach(([x,y],i) => { if (x<8) join(i,i+1); if (y<6) join(i,i+9); });
+   const start = 46, goal = 16;
+   const dist = i => Math.hypot(nodes[i][0]-nodes[goal][0],nodes[i][1]-nodes[goal][1]);
+   // Both endpoints lie on the local route.
+   const extra = [48,24];
+   if (shortcut) join(...extra);
+   const path = [start];
+   let current = start;
+   while (current!==goal) {
+     const next = adjacent[current].reduce((a,b) => dist(b)<dist(a)?b:a);
+     if (dist(next)>=dist(current)) break;
+     path.push(next);
+     current = next;
+   }
+   return {nodes,links,path,extra,goal};
+ }
+ function navigation(root, option, moving) {
+   const {nodes,links,path,extra,goal} = route(option===1);
+   const projected = nodes.map(([x,y]) => {
+     const hill = (u,v,w,h) => h*Math.exp(-((x-u)**2+(y-v)**2)/w);
+     const z = hill(2,1,2.9,38)+hill(6.7,1.3,3.9,47)+hill(4,4,2.2,20);
+     return [68+x*30-y*9,66+y*11-x*2-z];
+   });
+   for (const [a,b] of links) {
+     if (a===extra[0] && b===extra[1]) continue;
+     edge(root,projected[a],projected[b],pale,1.3);
+   }
+   projected.forEach((p,i) => point(root,p,i%3===0?3.4:2.9,i%3===0?'#7ea9eb':'#9bbdec'));
+   const [tx,ty] = projected[goal];
+   edge(root,[tx,ty],[tx,ty-22],'#28588d',1.8);
+   svg(root,'path',{d:'M'+tx+' '+(ty-23)+'q6-3 12 0t10 0v11q-4 3-10 0t-12 0Z',fill:red});
+   let time = 40;
+   const arrivals = [time];
+   path.slice(1).forEach((v,i) => {
+     const u = path[i], [x,y] = projected[u], [a,b] = projected[v];
+     const jump = u===extra[0] && v===extra[1];
+     const d = 'M'+x+' '+y+(jump?' Q'+(x+28)+' '+(b-35)+' ':' L')+a+' '+b;
+     const length = jump?650:220;
+     const link = svg(root,'path',{d,stroke:red,'stroke-width':3.5,fill:'none','stroke-linecap':'round'});
+     if (moving) drawLine(link,time,length);
+     time += length;
+     arrivals.push(time);
+     if (moving) {
+       const pulse = svg(root,'circle',{r:5.1,fill:red,opacity:0});
+       pulse.style.offsetPath = 'path("'+d+'")';
+       if (pulse.animate && pulse.style.offsetPath) {
+         pulse.animate([{offsetDistance:'0%',opacity:1},{offsetDistance:'100%',opacity:1}],
+           {duration:length,delay:time-length,easing:'ease-out'});
+       }
+     }
+   });
+   path.forEach((v,i) => {
+     const [x,y] = projected[v];
+     const end = i===0 || v===goal;
+     const dot = svg(root,'circle',{cx:x,cy:y,r:end?5.7:3.6,stroke:red,'stroke-width':end?3:2.5,fill:end?red:'white'});
+     if (moving && i) animate(dot,[{opacity:0},{opacity:1}],180,arrivals[i]-50);
+   });
+   metric(root,160,(path.length-1)+' hops');
+   return 'Example: greedy routing on a grid '+(option?'with one shortcut':'with local links only')+' takes '+(path.length-1)+' hops.';
+ }
+
+ function project(card, name, options, initial, render) {
+   const figure = document.createElement('figure');
+   figure.className = 'demo';
+   figure.setAttribute('aria-label',card.querySelector('h3').textContent+' example');
+   const scene = svg(figure,'svg',{class:'scene',viewBox:'0 0 320 156',role:'img'});
+   const row = document.createElement('figcaption');
+   row.className = 'demo-controls';
+   figure.append(row);
+   const tabs = document.createElement('div');
+   tabs.className = 'demo-tabs';
+   tabs.setAttribute('role','group');
+   tabs.setAttribute('aria-label',name);
+   if (name==='Window') row.append('Window');
+   row.append(tabs);
+   let current = initial, timer, played = false;
+   const buttons = options.map((label,i) => button(tabs,label,() => draw(i,true)));
+   const restart = replay(row,'Replay '+card.querySelector('h3').textContent+' example',() => draw(current,true));
+   setIcon(restart,false);
+   function draw(index, play) {
+     clearInterval(timer);
+     if (play) played = true;
+     current = index;
+     scene.replaceChildren();
+     const result = render(scene,index,play && !reduce.matches);
+     scene.setAttribute('aria-label',result.description || result);
+     if (result.step) timer = setInterval(() => { if (!result.step()) clearInterval(timer); },425);
+     buttons.forEach((b,i) => b.setAttribute('aria-pressed',i===index));
+     restart.hidden = reduce.matches;
+   }
+   draw(initial,false);
+   card.querySelector('img').replaceWith(figure);
+   if ('IntersectionObserver' in window) {
+     const observer = new IntersectionObserver(entries => {
+       if (entries.some(e => e.intersectionRatio>=.6)) {
+         observer.disconnect();
+         if (!played && !reduce.matches) draw(current,true);
+       }
+     }, {threshold:.6});
+     observer.observe(figure);
+   }
+   reduce.addEventListener?.('change',() => draw(current,false));
+ }
+ hero();
+ const cards = document.querySelectorAll('.project-card');
+ project(cards[0],'Closing pattern',['Triangle','Square'],0,transfer);
+ project(cards[1],'Window',['2','3','5'],1,choice);
+ project(cards[2],'Available links',['Local','Shortcut'],0,navigation);
+})();
+</script>
   <footer class="site-footer page-width">
     <small>© 2026 &nbsp; Hongwei Hu. All rights reserved.</small>
     <small class="visitor-stats" aria-label="Site visit statistics provided by Busuanzi">
