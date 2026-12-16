@@ -250,6 +250,154 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 @media(prefers-reduced-motion:reduce){
  #graph .point .dot,#graph .edge,.model .modes button,.demo-tabs button{transition:none}
 }
+/* BubblePaper */
+.bp {
+  --lime:#d5ff1c;
+  --rule:#ffffff20;
+  --code:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  display:grid;
+  grid-template-columns:46% 54%;
+  background:#171719;
+  color:#fafafa;
+  border-radius:20px;
+  overflow:hidden;
+}
+.bp :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.bp-intro{
+  align-self:center;
+  padding:clamp(26px,3.8vw,52px);
+  position:relative;
+  isolation:isolate;
+}
+.bp-intro::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:repeating-linear-gradient(90deg,#ffffff0f 0 1px,transparent 1px 6px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);
+  mask-image:linear-gradient(180deg,#000,transparent 80%);
+}
+.bp-label{
+  display:inline-block;
+  background:var(--lime);
+  color:#121310;
+  padding:4px 8px;
+  font:600 11px/1.3 var(--code);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.bp h3{
+  color:inherit;
+  font-size:clamp(40px,4.9vw,64px);
+  font-weight:650;
+  line-height:1.06;
+  letter-spacing:-.065em;
+  margin:22px 0 16px;
+}
+.bp-intro p{color:#c7c7cd;font-size:clamp(16px,1.36vw,18px);line-height:1.55;max-width:39ch;text-wrap:pretty}
+.bp-actions{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.bp-actions a{
+  display:inline-flex;
+  gap:9px;
+  padding:0 17px;
+  min-height:44px;
+  align-items:center;
+  border-radius:7px;
+  font-size:15px;
+  font-weight:550;
+  border:1px solid #ffffff40;
+  background:#222225;
+}
+.bp-actions a:first-child{background:var(--lime);color:#171719;border-color:transparent}
+.bp-actions a:hover{color:white;background:#363639;text-decoration:none}
+.bp-actions a:first-child:hover{background:#e5ff76;color:#141414}
+.bp-intro small,.bp-preview p{font-size:13px;color:#b5b5be}
+.bp-preview{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  padding:22px clamp(20px,2.4vw,34px);
+  border-left:1px solid var(--rule);
+  background:radial-gradient(circle,#ffffff16 .8px,transparent 1px) center/16px 16px;
+}
+.bp-bar,.bp-switch,.bp-back,.bp-papers a{display:flex;align-items:center}
+.bp-bar{justify-content:space-between;gap:8px;min-height:41px}
+.bp-title{font:500 12px/1.4 var(--code);letter-spacing:.065em;text-transform:uppercase;color:#d4d4db}
+.bp button{border:0;color:inherit;padding:0;background:transparent}
+.bp-switch{gap:3px;background:#222225;border:1px solid var(--rule);border-radius:7px;padding:3px}
+.bp-switch button{color:#c2c2cb;font-size:13px;line-height:1;padding:9px 13px;border-radius:4px}
+.bp-switch button:hover{color:white}
+.bp-switch button[aria-pressed=true]{background:#414145;color:#fff}
+.bp-chart{
+  position:relative;
+  width:min(100%,490px);
+  aspect-ratio:480/272;
+  margin:14px auto;
+  container-type:inline-size;
+}
+.bp .bp-topic{
+  position:absolute;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  border-radius:50%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  color:#132746;
+  font-size:clamp(11px,3.45cqw,17px);
+  font-weight:550;
+  line-height:1.3;
+  letter-spacing:-.035em;
+  background:radial-gradient(ellipse at 28% 13%,#fff9,transparent 58%),var(--tone);
+  box-shadow:inset 1px 2px 2px #fff8,inset -5px -9px 16px #10133812,0 5px 24px #06071550;
+  transition:scale .16s;
+  transform-origin:0 0;
+}
+.bp-topic:nth-child(1){left:25%;top:56%;--tone:#85b6ff;font-size:clamp(13px,4cqw,20px)}
+.bp-topic:nth-child(2){left:60%;top:30%;--tone:#bda6ff}
+.bp-topic:nth-child(3){left:82%;top:71%;--tone:#ffbd82}
+.bp-topic b{font-size:1.8em;letter-spacing:-.055em;line-height:1.15;font-variant-numeric:tabular-nums}
+.bp-topic:hover,.bp-topic:focus-visible{scale:1.045;outline:2px solid var(--lime);outline-offset:3px}
+.bp-preview p{text-align:center}
+.bp-topics{position:absolute;inset:0}
+.bp-folder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.bp [hidden]{display:none}
+.bp .bp-back{color:var(--lime);gap:7px;font-size:14px;min-height:42px;align-self:flex-start}
+.bp-back:hover{text-decoration:underline}
+.bp-papers a{gap:12px;padding:14px 0;border-top:1px solid var(--rule);font-size:clamp(14px,3.5cqw,17px);line-height:1.35}
+.bp-papers a:hover{color:var(--lime)}
+.bp-papers small{font:13px var(--code);color:#b5b5be}
+.bp-papers svg{flex:none;margin-left:auto}
+@media(max-width:840px){
+  .bp{grid-template-columns:1fr}
+  .bp-intro p{max-width:52ch}
+  .bp-preview{border-left:none;border-top:1px solid var(--rule)}
+}
+@media(max-width:580px){
+  .bp{border-radius:16px}
+  .bp-intro{padding:24px 20px}
+  .bp h3{margin:17px 0 12px;font-size:clamp(36px,10.4vw,52px)}
+  .bp-actions{margin:20px 0 10px;gap:8px}
+  .bp-actions a{font-size:14px;padding:0 13px}
+  .bp-preview{padding:16px 14px}
+  .bp-switch button{padding:10px 9px}
+  .bp-title{font-size:11px}
+  .bp-chart{min-height:192px}
+  .bp-papers a{padding:10px 0;gap:8px}
+}
+@media(min-width:361px) and (max-width:400px){.main-nav{font-size:13px}}
+@media(max-width:360px){
+  .main-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .main-nav a{padding:7px 0}
+  .main-nav a:nth-child(3n+2){text-align:center}
+  .main-nav a:nth-child(3n){text-align:right}
+  .bp-chart{min-height:208px}
+  .bp-actions a{padding:0 10px}
+  .bp-title{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){.bp-topic{transition:none}}
 </style>
 </head>
 <body>
@@ -261,7 +409,8 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
       <a href="#research"><span>01</span> Research</a>
       <a href="#publications"><span>02</span> Publications</a>
       <a href="#projects"><span>03</span> Projects</a>
-      <a href="#talks"><span>04</span> Talks</a>
+      <a href="#tools"><span>04</span> Tools</a>
+      <a href="#talks"><span>05</span> Talks</a>
       
     </nav>
   </header>
@@ -319,10 +468,10 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
     <section class="chapter publications" id="publications" aria-labelledby="publications-h">
       <div class="chapter-rail"><div class="chapter-count"><span>02</span><i class="accent accent-red"></i></div><h2 id="publications-h">Selected publications</h2><p>Representative work on network science, prediction, and decision making.</p><a class="rail-link" href="https://scholar.google.com/citations?user=fZw9sV8AAAAJ" target="_blank" rel="noopener noreferrer">VIEW FULL LIST <span aria-hidden="true">→</span></a></div>
       <div class="publication-list chapter-body">
-        <article class="publication-row"><span class="pub-year">2026</span><div class="pub-details"><h3><a href="https://arxiv.org/abs/2610.22971" target="_blank" rel="noopener noreferrer">Sharp asymptotics for the Lovász number of random circulant graphs</a></h3><p>Xin Chen, <strong>Hongwei Hu</strong>, Yanqing Hu, Wei Wang, Luzhen Yang. &nbsp; arXiv:2610.22971. Preprint.</p></div><a href="https://arxiv.org/abs/2610.22971" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Sharp asymptotics for the Lovász number of random circulant graphs">arXiv <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
-        <article class="publication-row"><span class="pub-year">2026</span><div class="pub-details"><h3><a href="https://doi.org/10.1016/j.physrep.2026.01.001" target="_blank" rel="noopener noreferrer">Predictability of complex systems</a></h3><p>En Xu, Yilin Bi, <strong>Hongwei Hu</strong>, Xin Chen, Zhiwen Yu, Yong Li, Yanqing Hu, Tao Zhou. &nbsp; <strong>Physics Reports</strong> 1166, 1–107.</p></div><a href="https://doi.org/10.1016/j.physrep.2026.01.001" target="_blank" rel="noopener noreferrer" aria-label="DOI: Predictability of complex systems">DOI <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
-        <article class="publication-row"><span class="pub-year">2025</span><div class="pub-details"><h3><a href="https://arxiv.org/abs/2512.08209" target="_blank" rel="noopener noreferrer">Restoring Network Evolution from Static Structure</a></h3><p>Jiu Zhang, Zhanwei Du, <strong>Hongwei Hu</strong>, et al. &nbsp; arXiv:2512.08209. Preprint.</p></div><a href="https://arxiv.org/abs/2512.08209" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Restoring Network Evolution from Static Structure">arXiv <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
-        <article class="publication-row"><span class="pub-year">2023</span><div class="pub-details"><h3><a href="https://doi.org/10.1038/s41591-022-02177-4" target="_blank" rel="noopener noreferrer">A sequential re-opening of provinces for China’s zero-COVID policy</a></h3><p>Cong Xu, Xiangrong Wang, <strong>Hongwei Hu</strong>, et al. &nbsp; <strong>Nature Medicine</strong> 29, 2977–2978. <strong class="cofirst">Co-first author</strong></p></div><a href="https://doi.org/10.1038/s41591-022-02177-4" target="_blank" rel="noopener noreferrer" aria-label="DOI: A sequential re-opening of provinces for China's zero-COVID policy">DOI <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
+        <article class="publication-row" data-topic="Graph theory"><span class="pub-year">2026</span><div class="pub-details"><h3><a href="https://arxiv.org/abs/2610.22971" target="_blank" rel="noopener noreferrer">Sharp asymptotics for the Lovász number of random circulant graphs</a></h3><p>Xin Chen, <strong>Hongwei Hu</strong>, Yanqing Hu, Wei Wang, Luzhen Yang. &nbsp; arXiv:2610.22971. Preprint.</p></div><a href="https://arxiv.org/abs/2610.22971" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Sharp asymptotics for the Lovász number of random circulant graphs">arXiv <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
+        <article class="publication-row" data-topic="Networks"><span class="pub-year">2026</span><div class="pub-details"><h3><a href="https://doi.org/10.1016/j.physrep.2026.01.001" target="_blank" rel="noopener noreferrer">Predictability of complex systems</a></h3><p>En Xu, Yilin Bi, <strong>Hongwei Hu</strong>, Xin Chen, Zhiwen Yu, Yong Li, Yanqing Hu, Tao Zhou. &nbsp; <strong>Physics Reports</strong> 1166, 1–107.</p></div><a href="https://doi.org/10.1016/j.physrep.2026.01.001" target="_blank" rel="noopener noreferrer" aria-label="DOI: Predictability of complex systems">DOI <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
+        <article class="publication-row" data-topic="Networks"><span class="pub-year">2025</span><div class="pub-details"><h3><a href="https://arxiv.org/abs/2512.08209" target="_blank" rel="noopener noreferrer">Restoring Network Evolution from Static Structure</a></h3><p>Jiu Zhang, Zhanwei Du, <strong>Hongwei Hu</strong>, et al. &nbsp; arXiv:2512.08209. Preprint.</p></div><a href="https://arxiv.org/abs/2512.08209" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Restoring Network Evolution from Static Structure">arXiv <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
+        <article class="publication-row" data-topic="Public health"><span class="pub-year">2023</span><div class="pub-details"><h3><a href="https://doi.org/10.1038/s41591-022-02177-4" target="_blank" rel="noopener noreferrer">A sequential re-opening of provinces for China’s zero-COVID policy</a></h3><p>Cong Xu, Xiangrong Wang, <strong>Hongwei Hu</strong>, et al. &nbsp; <strong>Nature Medicine</strong> 29, 2977–2978. <strong class="cofirst">Co-first author</strong></p></div><a href="https://doi.org/10.1038/s41591-022-02177-4" target="_blank" rel="noopener noreferrer" aria-label="DOI: A sequential re-opening of provinces for China's zero-COVID policy">DOI <svg class="external" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></article>
       </div>
     </section>
 
@@ -335,8 +484,47 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
       </div>
     </section>
 
+    <section class="chapter tools" id="tools" aria-labelledby="tools-h">
+      <div class="chapter-rail"><h2 id="tools-h">Tools</h2></div>
+      <article class="bp" aria-labelledby="bp-name">
+        <div class="bp-intro">
+          <span class="bp-label">Offline PDF organizer</span>
+          <h3 id="bp-name">BubblePaper</h3>
+          <p>Drop in a PDF, check the title and authors, then file it in a folder on your computer. Each folder becomes a bubble that grows with your collection.</p>
+          <div class="bp-actions">
+            <a href="https://github.com/Hhw03/BubblePaper/releases/latest" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
+              Download
+            </a>
+            <a href="https://github.com/Hhw03/BubblePaper" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+            </a>
+          </div>
+          <small>Windows app · Offline web app (macOS &amp; Windows)</small>
+        </div>
+        <div class="bp-preview" role="group" aria-label="BubblePaper sample library">
+          <div class="bp-bar">
+            <span class="bp-title" id="bp-title">Sample library</span>
+            <div class="bp-switch" role="group" aria-label="Bubble labels" hidden>
+              <button type="button" aria-pressed="true">Share</button>
+              <button type="button" aria-pressed="false">Count</button>
+            </div>
+          </div>
+          <div class="bp-chart" hidden>
+            <div class="bp-topics"></div>
+            <div class="bp-folder" hidden>
+              <button type="button" class="bp-back">← All topics</button>
+              <div class="bp-papers"></div>
+            </div>
+          </div>
+          <p class="bp-hint"><a href="#publications">See selected publications ↑</a></p>
+        </div>
+      </article>
+    </section>
+
     <section class="chapter talks" id="talks" aria-labelledby="talks-h">
-      <div class="chapter-rail"><div class="chapter-count"><span>04</span><i class="accent accent-red"></i></div><h2 id="talks-h">Talks</h2><p>Selected academic talks and presentations.</p></div>
+      <div class="chapter-rail"><div class="chapter-count"><span>05</span><i class="accent accent-red"></i></div><h2 id="talks-h">Talks</h2><p>Selected academic talks and presentations.</p></div>
       <div class="talks-content chapter-body"><article class="talk-row"><span class="pub-year">2026</span><div><h3>Navigation on Spatial Networks with Structural Costs</h3><p>CCCN 2026 &nbsp;·&nbsp; Urumqi, China</p></div></article></div>
     </section>
 <section class="personal-coda" id="personal-note" aria-label="邓紫棋歌词摘句">
@@ -1138,6 +1326,81 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  project(cards[0],'Closing pattern',['Triangle','Square'],0,transfer);
  project(cards[1],'Window',['2','3','5'],1,choice);
  project(cards[2],'Available links',['Local','Shortcut'],0,navigation);
+})();
+</script>
+<script>
+(() => {
+  // Reuse the selected publications for the sample library, including their original links.
+  const preview = document.querySelector('.bp-preview');
+  const title = preview.querySelector('.bp-title');
+  const hint = preview.querySelector('.bp-hint');
+  const topics = preview.querySelector('.bp-topics');
+  const folder = preview.querySelector('.bp-folder');
+  const papers = preview.querySelector('.bp-papers');
+  const back = preview.querySelector('.bp-back');
+  const toggle = preview.querySelector('.bp-switch');
+  const [share, count] = toggle.querySelectorAll('button');
+  const groups = ['Networks', 'Graph theory', 'Public health'].map(name => ({
+    name, rows: [...document.querySelectorAll('#publications [data-topic="' + name + '"]')]
+  }));
+  const total = groups.reduce((n, group) => n + group.rows.length, 0);
+  if (groups.some(group => !group.rows.length)) return;
+
+  let lastTopic;
+  function openTopic(group) {
+    lastTopic = group.button;
+    title.textContent = group.name;
+    papers.replaceChildren();
+    for (const row of group.rows) {
+      const link = row.querySelector('h3 a').cloneNode(true);
+      const year = document.createElement('small');
+      year.textContent = row.querySelector('.pub-year').textContent;
+      link.prepend(year);
+      link.append(row.querySelector('.external').cloneNode(true));
+      papers.append(link);
+    }
+    topics.hidden = toggle.hidden = true;
+    folder.hidden = false;
+    hint.textContent = 'Select a paper to open it in a new tab.';
+    back.focus({preventScroll:true});
+  }
+
+  function showTopics() {
+    folder.hidden = true;
+    topics.hidden = toggle.hidden = false;
+    title.textContent = 'Sample library';
+    hint.textContent = total + ' papers · Select a bubble to see the titles.';
+    lastTopic?.focus({preventScroll:true});
+  }
+
+  function setLabels(asShare) {
+    share.setAttribute('aria-pressed', asShare);
+    count.setAttribute('aria-pressed', !asShare);
+    for (const {rows, name, button} of groups) {
+      const value = asShare ? Math.round(100 * rows.length / total) + '%' : rows.length;
+      button.querySelector('b').textContent = value;
+      button.setAttribute('aria-label', name + ', ' + value + (asShare ? '' : value === 1 ? ' paper' : ' papers'));
+    }
+  }
+
+  const largest = Math.max(...groups.map(group => group.rows.length));
+  for (const group of groups) {
+    const button = group.button = document.createElement('button');
+    button.className = 'bp-topic';
+    button.type = 'button';
+    // Area encodes paper count. Keep the largest bubble within its allotted space.
+    button.style.width = 43 * Math.sqrt(group.rows.length / largest) + '%';
+    button.append(group.name, document.createElement('b'));
+    button.addEventListener('click', () => openTopic(group));
+    topics.append(button);
+  }
+  share.addEventListener('click', () => setLabels(true));
+  count.addEventListener('click', () => setLabels(false));
+  back.addEventListener('click', showTopics);
+  folder.addEventListener('keydown', e => { if (e.key === 'Escape') showTopics(); });
+  setLabels(true);
+  preview.querySelector('.bp-chart').hidden = false;
+  showTopics();
 })();
 </script>
   <footer class="site-footer page-width">
