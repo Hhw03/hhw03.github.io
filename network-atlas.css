@@ -7,26 +7,21 @@
   flex-direction:column;align-items:stretch;justify-content:center;
   container-type:inline-size;font-variant-numeric:tabular-nums
 }
-.nfa-demo :is(button,a,select,svg[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.nfa-demo .nfa-tabs{display:flex;align-items:center;align-self:center;max-width:100%}
-.nfa-demo .nfa-tabs button{min-height:33px;flex:auto;line-height:1.15;padding:8px clamp(9px,3.3cqw,21px);font-size:14px}
-#nfa-stage{max-width:580px;margin:0 auto;width:100%;display:flex;flex-direction:column;justify-content:center;flex:1;padding:16px 0 11px}
+.nfa-demo :is(button,a,svg[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#nfa-stage{max-width:580px;margin:0 auto;width:100%;display:flex;flex-direction:column;justify-content:center;flex:1;padding:0 0 13px}
 #nfa-stage img{max-width:100%;height:auto}
 .nfa-setting,.nfa-bottom,.nfa-choice{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .nfa-setting{min-height:37px;font-size:14px;line-height:1.25}
 .nfa-setting strong{font-weight:550;letter-spacing:-.02em}
 .nfa-choice{gap:3px}
-.nfa-choice button,.nfa-setting select{
+.nfa-choice button{
   font:inherit;font-size:13px;background:#fff;padding:8px 10px;min-height:34px;line-height:1.1;
   border-radius:18px;color:var(--body);cursor:pointer;border:1px solid transparent
 }
 .nfa-choice button:hover{background:#f1f5fb}
 .nfa-choice button[aria-pressed=true]{background:#e8f0fe;color:#0842a0}
-.nfa-setting label{font-size:13px;color:var(--muted)}
-.nfa-setting select{padding:5px 10px;margin-left:6px;border:1px solid #cad6e7;color:var(--ink);max-width:130px}
 .nfa-canvas{width:100%;margin:8px auto;display:grid;align-items:center;min-height:clamp(138px,40cqw,224px)}
 .nfa-canvas svg{width:100%;display:block;overflow:visible;font-family:Arial,sans-serif;color:#171717}
-.nfa-canvas text{pointer-events:none}
 .nfa-canvas [data-member],.nfa-canvas [data-link]{cursor:pointer;touch-action:manipulation}
 .nfa-demo .nfa-caption{text-align:center;font-size:14px;line-height:1.45;color:var(--body);padding:0 1px}
 .nfa-demo .nfa-hint{display:block;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.4;padding-top:3px}
@@ -39,20 +34,16 @@
 #nfa-manual{margin-top:9px;font:13px/1.45 var(--sans);padding:10px;min-height:110px;border-radius:12px;resize:vertical}
 @container (max-width:424px){
   .nfa-setting{flex-wrap:wrap;justify-content:center;gap:6px;flex-direction:column}
-  .nfa-demo .nfa-tabs button{font-size:13px;padding:8px 10px}
-  .nfa-choice button,.nfa-setting select{min-height:36px}
+  .nfa-choice button{min-height:36px}
   .nfa-caption{font-size:13px}
   .nfa-canvas{margin:9px auto 10px;min-height:0}
 }
 @container (max-width:315px){
-  .nfa-demo .nfa-tabs{width:100%;gap:0}
-  .nfa-demo .nfa-tabs button{font-size:12px;padding:8px 4px}
   .nfa-bottom{font-size:12px}
   .bp #nfa-copy{font-size:13px;padding:9px}
 }
 @media(max-width:840px){
   .nfa-demo{border-radius:0 0 24px 24px}
-  .nfa-demo .nfa-tabs{margin-top:0}
 }
 @media(max-width:580px){
   .atlas-product h3{font-size:clamp(32px,9.25vw,45px)}

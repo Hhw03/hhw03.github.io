@@ -380,8 +380,9 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 }
 @media(prefers-reduced-motion:reduce){.bp-topic{transition:none}}
 </style>
-  <link rel="stylesheet" href="./network-atlas.css?v=1">
-  <script defer src="./network-atlas.js?v=1"></script>
+  <link rel="stylesheet" href="./network-atlas.css?v=2">
+  <link rel="stylesheet" href="./tools.css?v=1">
+  <script defer src="./tools.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -468,77 +469,97 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
     </section>
 
     <section class="chapter tools" id="tools" aria-labelledby="tools-h">
-      <div class="chapter-rail"><h2 id="tools-h">Tools</h2></div>
-      <article class="bp" aria-labelledby="bp-name">
-        <div class="bp-intro">
-          <span class="bp-label">Offline PDF organizer</span>
-          <h3 id="bp-name">BubblePaper</h3>
-          <p>Drop in a PDF, check the title and authors, then file it in a folder on your computer. Each folder becomes a bubble that grows with your collection.</p>
-          <div class="bp-actions">
-            <a href="https://github.com/Hhw03/BubblePaper/releases/latest" target="_blank" rel="noopener noreferrer">
-              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
-              Download
-            </a>
-            <a href="https://github.com/Hhw03/BubblePaper" target="_blank" rel="noopener noreferrer">
-              GitHub
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
-            </a>
-          </div>
-          <small>Windows app · Offline web app (macOS &amp; Windows)</small>
-        </div>
-        <div class="bp-preview" role="group" aria-label="BubblePaper sample library">
-          <div class="bp-bar">
-            <span class="bp-title" id="bp-title">Sample library</span>
-            <div class="bp-switch" role="group" aria-label="Bubble labels" hidden>
-              <button type="button" aria-pressed="true">Share</button>
-              <button type="button" aria-pressed="false">Count</button>
-            </div>
-          </div>
-          <div class="bp-chart" hidden>
-            <div class="bp-topics"></div>
-            <div class="bp-folder" hidden>
-              <button type="button" class="bp-back">← All topics</button>
-              <div class="bp-papers"></div>
-            </div>
-          </div>
-          <p class="bp-hint"><a href="#publications">See selected publications ↑</a></p>
-        </div>
-      </article>
-      <article class="bp atlas-product" id="network-figure-atlas" aria-labelledby="nfa-name">
-        <div class="bp-intro">
-          <span class="bp-label">Scientific visualization</span>
-          <h3 id="nfa-name">Network Figure Atlas</h3>
-          <p>Explore <span id="nfa-count">5,377</span> figures from network science papers. Pick a style you like, or give Codex your data and let it choose a reference and draw your figure.</p>
-          <div class="bp-actions">
-            <a href="/NetworkFigureAtlas/" target="_blank" rel="noopener noreferrer">Open gallery
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
-            </a>
-            <a href="https://github.com/Hhw03/NetworkFigureAtlas" target="_blank" rel="noopener noreferrer">GitHub
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
-            </a>
-          </div>
-          <small>Python · SVG · PDF</small>
-        </div>
-        <div class="nfa-demo">
-          <div class="nfa-tabs bp-switch" role="group" aria-label="Figure example" hidden>
-            <button type="button" data-mode="structure" aria-pressed="true">Structure</button>
-            <button type="button" data-mode="dynamics" aria-pressed="false">Dynamics</button>
-            <button type="button" data-mode="prediction" aria-pressed="false">Prediction</button>
-          </div>
-          <div id="nfa-stage">
-            <img src="/NetworkFigureAtlas/examples/community/figure.png" width="1729" height="692" loading="lazy" alt="Friendships between 34 club members and their adjacency matrix">
-          </div>
-          <div class="nfa-bottom">
-            <a href="https://github.com/Hhw03/NetworkFigureAtlas/tree/main/examples" target="_blank" rel="noopener noreferrer" id="nfa-source">Data &amp; code <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-            <button type="button" id="nfa-copy" hidden>
-              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>
-              <span>Copy prompt</span>
+      <div class="chapter-rail">
+        <h2 id="tools-h">Tools</h2>
+        <div class="tool-nav" hidden>
+          <a class="tool-more" href="#tools-all" hidden>View all</a>
+          <div class="tool-arrows" hidden>
+            <button type="button" aria-label="Previous tool" aria-controls="tool-strip" disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>
+            </button>
+            <button type="button" aria-label="Next tool" aria-controls="tool-strip">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
             </button>
           </div>
-          <div id="nfa-status" role="status"></div>
-          <textarea id="nfa-manual" readonly hidden aria-label="Select and copy this prompt"></textarea>
         </div>
-      </article>
+      </div>
+      <div id="tool-strip" role="group" aria-label="Select a tool to see details" hidden></div>
+      <!-- Each article supplies one card. Keep the heading, cover and summary together. -->
+      <div id="tool-panels">
+        <article class="bp" id="bubblepaper" aria-labelledby="bp-name"
+           data-cover="./tools-bubbles.svg" data-demo="./bubblepaper-demo.js?v=1"
+           data-summary="Organize PDFs offline and browse your library by topic.">
+          <div class="bp-intro">
+            <span class="bp-label">Offline PDF organizer</span>
+            <h3 id="bp-name">BubblePaper</h3>
+            <p>Drop in a PDF, check the title and authors, then file it in a folder on your computer. Each folder becomes a bubble that grows with your collection.</p>
+            <div class="bp-actions">
+              <a href="https://github.com/Hhw03/BubblePaper/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
+                Download
+              </a>
+              <a href="https://github.com/Hhw03/BubblePaper" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+              </a>
+            </div>
+            <small>Windows app · Offline web app (macOS &amp; Windows)</small>
+          </div>
+          <div class="bp-preview" role="group" aria-label="BubblePaper sample library">
+            <div class="bp-bar">
+              <span class="bp-title" id="bp-title">Sample library</span>
+              <div class="bp-switch" role="group" aria-label="Bubble labels" hidden>
+                <button type="button" aria-pressed="true">Share</button>
+                <button type="button" aria-pressed="false">Count</button>
+              </div>
+            </div>
+            <div class="bp-chart" hidden>
+              <div class="bp-topics"></div>
+              <div class="bp-folder" hidden>
+                <button type="button" class="bp-back">← All topics</button>
+                <div class="bp-papers"></div>
+              </div>
+            </div>
+            <p class="bp-hint"><a href="#publications">See selected publications ↑</a></p>
+          </div>
+        </article>
+        <article class="bp atlas-product" id="network-figure-atlas" aria-labelledby="nfa-name"
+           data-cover="./tools-network.svg" data-demo="./network-atlas.js?v=2"
+           data-summary="Pick a reference figure and let Codex plot your data.">
+          <div class="bp-intro">
+            <span class="bp-label">Scientific visualization</span>
+            <h3 id="nfa-name">Network Figure Atlas</h3>
+            <p>Explore <span id="nfa-count">5,377</span> figures from network science papers. Pick a style you like, or give Codex your data and let it choose a reference and draw your figure.</p>
+            <div class="bp-actions">
+              <a href="/NetworkFigureAtlas/" target="_blank" rel="noopener noreferrer">Open gallery
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+              </a>
+              <a href="https://github.com/Hhw03/NetworkFigureAtlas" target="_blank" rel="noopener noreferrer">GitHub
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+              </a>
+            </div>
+            <small>Python · SVG · PDF</small>
+          </div>
+          <div class="nfa-demo">
+            <div id="nfa-stage">
+              <img src="./tools-network.svg" width="536" height="224" loading="lazy" alt="Friendships between 34 club members and their adjacency matrix">
+            </div>
+            <div class="nfa-bottom">
+              <a href="https://github.com/Hhw03/NetworkFigureAtlas/tree/main/examples/community" target="_blank" rel="noopener noreferrer" id="nfa-source">Data &amp; code <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              <button type="button" id="nfa-copy" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>
+                <span>Copy prompt</span>
+              </button>
+            </div>
+            <div id="nfa-status" role="status"></div>
+            <textarea id="nfa-manual" readonly hidden aria-label="Select and copy this prompt"></textarea>
+          </div>
+        </article>
+        <button type="button" class="tool-return" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2m-5 5 5-5 5 5"/></svg>
+          Back to tools
+        </button>
+      </div>
     </section>
 
     <section class="chapter talks" id="talks" aria-labelledby="talks-h">
@@ -1344,81 +1365,6 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
  project(cards[0],'Closing pattern',['Triangle','Square'],0,transfer);
  project(cards[1],'Window',['2','3','5'],1,choice);
  project(cards[2],'Available links',['Local','Shortcut'],0,navigation);
-})();
-</script>
-<script>
-(() => {
-  // Reuse the selected publications for the sample library, including their original links.
-  const preview = document.querySelector('.bp-preview');
-  const title = preview.querySelector('.bp-title');
-  const hint = preview.querySelector('.bp-hint');
-  const topics = preview.querySelector('.bp-topics');
-  const folder = preview.querySelector('.bp-folder');
-  const papers = preview.querySelector('.bp-papers');
-  const back = preview.querySelector('.bp-back');
-  const toggle = preview.querySelector('.bp-switch');
-  const [share, count] = toggle.querySelectorAll('button');
-  const groups = ['Networks', 'Graph theory', 'Public health'].map(name => ({
-    name, rows: [...document.querySelectorAll('#publications [data-topic="' + name + '"]')]
-  }));
-  const total = groups.reduce((n, group) => n + group.rows.length, 0);
-  if (groups.some(group => !group.rows.length)) return;
-
-  let lastTopic;
-  function openTopic(group) {
-    lastTopic = group.button;
-    title.textContent = group.name;
-    papers.replaceChildren();
-    for (const row of group.rows) {
-      const link = row.querySelector('h3 a').cloneNode(true);
-      const year = document.createElement('small');
-      year.textContent = row.querySelector('.pub-year').textContent;
-      link.prepend(year);
-      link.append(row.querySelector('.external').cloneNode(true));
-      papers.append(link);
-    }
-    topics.hidden = toggle.hidden = true;
-    folder.hidden = false;
-    hint.textContent = 'Select a paper to open it in a new tab.';
-    back.focus({preventScroll:true});
-  }
-
-  function showTopics() {
-    folder.hidden = true;
-    topics.hidden = toggle.hidden = false;
-    title.textContent = 'Sample library';
-    hint.textContent = total + ' papers · Select a bubble to see the titles.';
-    lastTopic?.focus({preventScroll:true});
-  }
-
-  function setLabels(asShare) {
-    share.setAttribute('aria-pressed', asShare);
-    count.setAttribute('aria-pressed', !asShare);
-    for (const {rows, name, button} of groups) {
-      const value = asShare ? Math.round(100 * rows.length / total) + '%' : rows.length;
-      button.querySelector('b').textContent = value;
-      button.setAttribute('aria-label', name + ', ' + value + (asShare ? '' : value === 1 ? ' paper' : ' papers'));
-    }
-  }
-
-  const largest = Math.max(...groups.map(group => group.rows.length));
-  for (const group of groups) {
-    const button = group.button = document.createElement('button');
-    button.className = 'bp-topic';
-    button.type = 'button';
-    // Area encodes paper count. Keep the largest bubble within its allotted space.
-    button.style.width = 43 * Math.sqrt(group.rows.length / largest) + '%';
-    button.append(group.name, document.createElement('b'));
-    button.addEventListener('click', () => openTopic(group));
-    topics.append(button);
-  }
-  share.addEventListener('click', () => setLabels(true));
-  count.addEventListener('click', () => setLabels(false));
-  back.addEventListener('click', showTopics);
-  folder.addEventListener('keydown', e => { if (e.key === 'Escape') showTopics(); });
-  setLabels(true);
-  preview.querySelector('.bp-chart').hidden = false;
-  showTopics();
 })();
 </script>
   <footer class="site-footer page-width">
