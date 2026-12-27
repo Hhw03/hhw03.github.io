@@ -380,6 +380,8 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 }
 @media(prefers-reduced-motion:reduce){.bp-topic{transition:none}}
 </style>
+  <link rel="stylesheet" href="./network-atlas.css?v=1">
+  <script defer src="./network-atlas.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -500,6 +502,41 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
             </div>
           </div>
           <p class="bp-hint"><a href="#publications">See selected publications ↑</a></p>
+        </div>
+      </article>
+      <article class="bp atlas-product" id="network-figure-atlas" aria-labelledby="nfa-name">
+        <div class="bp-intro">
+          <span class="bp-label">Scientific visualization</span>
+          <h3 id="nfa-name">Network Figure Atlas</h3>
+          <p>Explore <span id="nfa-count">5,377</span> figures from network science papers. Pick a style you like, or give Codex your data and let it choose a reference and draw your figure.</p>
+          <div class="bp-actions">
+            <a href="/NetworkFigureAtlas/" target="_blank" rel="noopener noreferrer">Open gallery
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+            </a>
+            <a href="https://github.com/Hhw03/NetworkFigureAtlas" target="_blank" rel="noopener noreferrer">GitHub
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+            </a>
+          </div>
+          <small>Python · SVG · PDF</small>
+        </div>
+        <div class="nfa-demo">
+          <div class="nfa-tabs bp-switch" role="group" aria-label="Figure example" hidden>
+            <button type="button" data-mode="structure" aria-pressed="true">Structure</button>
+            <button type="button" data-mode="dynamics" aria-pressed="false">Dynamics</button>
+            <button type="button" data-mode="prediction" aria-pressed="false">Prediction</button>
+          </div>
+          <div id="nfa-stage">
+            <img src="/NetworkFigureAtlas/examples/community/figure.png" width="1729" height="692" loading="lazy" alt="Friendships between 34 club members and their adjacency matrix">
+          </div>
+          <div class="nfa-bottom">
+            <a href="https://github.com/Hhw03/NetworkFigureAtlas/tree/main/examples" target="_blank" rel="noopener noreferrer" id="nfa-source">Data &amp; code <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+            <button type="button" id="nfa-copy" hidden>
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>
+              <span>Copy prompt</span>
+            </button>
+          </div>
+          <div id="nfa-status" role="status"></div>
+          <textarea id="nfa-manual" readonly hidden aria-label="Select and copy this prompt"></textarea>
         </div>
       </article>
     </section>
