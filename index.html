@@ -382,6 +382,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 </style>
   <link rel="stylesheet" href="./network-atlas.css?v=2">
   <link rel="stylesheet" href="./tools.css?v=1">
+  <link rel="stylesheet" href="./labapi.css?v=1">
   <script defer src="./tools.js?v=1"></script>
 </head>
 <body>
@@ -553,6 +554,51 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
             </div>
             <div id="nfa-status" role="status"></div>
             <textarea id="nfa-manual" readonly hidden aria-label="Select and copy this prompt"></textarea>
+          </div>
+        </article>
+        <article class="bp" id="labapi" aria-labelledby="labapi-name"
+           data-cover="./tools-labapi.svg" data-demo="./labapi.js?v=1"
+           data-summary="Manage multiple APIs without copying keys between projects.">
+          <div class="bp-intro">
+            <span class="bp-label">Local API manager</span>
+            <h3 id="labapi-name">LabAPI</h3>
+            <p>Save your API keys once on your computer. Find models across providers and switch between them in Codex without pasting keys into chats or scripts.</p>
+            <div class="bp-actions">
+              <a href="https://github.com/Hhw03/LabAPI/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
+                Download
+              </a>
+              <a href="https://github.com/Hhw03/LabAPI" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg>
+              </a>
+            </div>
+            <small>Windows x64 · Codex · MCP</small>
+          </div>
+          <div class="lab-demo" role="group" aria-label="LabAPI sample accounts">
+            <img class="lab-fallback" src="./tools-labapi.svg" alt="Kimi, DeepSeek and OpenAI accounts in LabAPI" width="520" height="224" loading="lazy">
+            <div class="lab-panel" hidden>
+              <div class="lab-providers" role="group" aria-label="Choose a sample provider">
+                <button type="button" aria-pressed="true" aria-controls="lab-account">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="./tools-labapi.svg#kimi"/></svg>Kimi
+                </button>
+                <button type="button" aria-pressed="false" aria-controls="lab-account">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="./tools-labapi.svg#deep"/></svg>DeepSeek
+                </button>
+                <button type="button" aria-pressed="false" aria-controls="lab-account">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="./tools-labapi.svg#open"/></svg>OpenAI
+                </button>
+              </div>
+              <dl id="lab-account" aria-live="polite" aria-atomic="true">
+                <dt>API key</dt>
+                <dd aria-label="Masked sample key" class="lab-mask">••••••••••••</dd>
+                <dt>Base URL</dt>
+                <dd id="lab-url"></dd>
+                <dt>Models</dt>
+                <dd><ul id="lab-models"></ul></dd>
+              </dl>
+              <p>Switch between sample accounts. No API calls are made.</p>
+            </div>
           </div>
         </article>
         <button type="button" class="tool-return" hidden>
