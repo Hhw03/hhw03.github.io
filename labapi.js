@@ -20,16 +20,6 @@
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
   select(0);
-  const preview = demo.querySelector('.lab-preview');
-  const panel = demo.querySelector('.lab-panel');
-  const toggle = demo.querySelector('.lab-caption button');
-  function showSamples(active) {
-    preview.hidden = active;
-    panel.hidden = !active;
-    toggle.setAttribute('aria-expanded', String(active));
-    toggle.textContent = active ? 'Watch demo' : 'Try switching APIs';
-  }
-  toggle.addEventListener('click', () => showSamples(panel.hidden));
-  showSamples(matchMedia('(prefers-reduced-motion: reduce)').matches);
-  toggle.hidden = false;
+  demo.querySelector('.lab-fallback').hidden = true;
+  demo.querySelector('.lab-panel').hidden = false;
 })();

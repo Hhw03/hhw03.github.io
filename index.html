@@ -382,7 +382,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
 </style>
   <link rel="stylesheet" href="./network-atlas.css?v=2">
   <link rel="stylesheet" href="./tools.css?v=1">
-  <link rel="stylesheet" href="./labapi.css?v=3.1.0">
+  <link rel="stylesheet" href="./labapi.css?v=1">
   <script defer src="./tools.js?v=1"></script>
 </head>
 <body>
@@ -557,7 +557,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
           </div>
         </article>
         <article class="bp" id="labapi" aria-labelledby="labapi-name"
-           data-cover="./tools-labapi.svg" data-demo="./labapi.js?v=3.1.0"
+           data-cover="./tools-labapi.svg" data-demo="./labapi.js?v=1"
            data-summary="Manage multiple APIs without copying keys between projects.">
           <div class="bp-intro">
             <span class="bp-label">Local API manager · v3.1.0</span>
@@ -576,10 +576,8 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
             <small>Windows x64 · Codex · MCP</small>
           </div>
           <div class="lab-demo" role="group" aria-label="LabAPI sample accounts">
-            <a class="lab-preview" href="./assets/labapi-3.1.0.gif" target="_blank" rel="noopener noreferrer" title="Open full-size demo">
-              <img src="./assets/labapi-3.1.0.gif" alt="LabAPI 3.1.0 switching between Kimi, DeepSeek, OpenAI, Qwen and Gemini with sample balances" width="1180" height="710" loading="lazy">
-            </a>
-            <div class="lab-panel" id="lab-samples" hidden>
+            <img class="lab-fallback" src="./tools-labapi.svg" alt="Kimi, DeepSeek and OpenAI accounts in LabAPI" width="520" height="224" loading="lazy">
+            <div class="lab-panel" hidden>
               <div class="lab-providers" role="group" aria-label="Choose a sample provider">
                 <button type="button" aria-pressed="true" aria-controls="lab-account">
                   <svg aria-hidden="true" viewBox="0 0 24 24"><use href="./tools-labapi.svg#kimi"/></svg>Kimi
@@ -599,10 +597,7 @@ h1{font-size:clamp(46px,11vw,70px)}.intro{max-width:460px}.project-grid{grid-tem
                 <dt>Models</dt>
                 <dd><ul id="lab-models"></ul></dd>
               </dl>
-            </div>
-            <div class="lab-caption">
-              <span>Sample accounts and balances</span>
-              <button type="button" aria-controls="lab-samples" aria-expanded="false" hidden>Try switching APIs</button>
+              <p>Switch between sample accounts. No API calls are made.</p>
             </div>
           </div>
         </article>
