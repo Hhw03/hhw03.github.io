@@ -1,10 +1,11 @@
 #tools #labapi{margin-top:22px}
 .lab-demo{
-  min-width:0;display:grid;align-items:center;padding:clamp(22px,2.3vw,32px);
+  min-width:0;display:grid;align-content:center;padding:clamp(16px,1.7vw,24px);
   background:white;border:1px solid var(--line);border-radius:0 24px 24px 0;
   container-type:inline-size
 }
-.lab-fallback{display:block;width:100%;height:auto}
+.lab-preview{display:block;cursor:zoom-in}
+.lab-preview img{display:block;width:100%;height:auto}
 .lab-panel{min-width:0}
 .lab-providers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #labapi .lab-providers button{
@@ -25,7 +26,9 @@
 #lab-account dd{margin:0;font:14px/1.55 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere}
 #lab-account .lab-mask{letter-spacing:2px;font-family:Arial,sans-serif;font-size:16px;line-height:1.35}
 #lab-models{padding:0;margin:0;list-style:none;min-height:4.65em}
-.lab-panel p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+.lab-caption{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:13px;line-height:1.45;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+#labapi .lab-caption button{font:inherit;font-weight:500;color:var(--blue);min-height:32px;cursor:pointer}
+#labapi .lab-caption button:hover{text-decoration:underline}
 @container (max-width:390px){
   .lab-providers{gap:7px}
   #labapi .lab-providers button{font-size:14px;min-height:86px;border-radius:12px}
